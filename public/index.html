@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messi vs Ronaldo - Who Is GOAT? (TikTok Live)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      font-family: 'Arial Black', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #000000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .stream-container {
+      width: 100vw;
+      max-width: 450px;
+      height: 100vh;
+      max-height: 800px;
+      aspect-ratio: 9 / 16;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #1a1a1a;
+    }
+
+    .tiktok-top-safezone {
+      height: 10%;
+      flex-shrink: 0;
+      background: #000000;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 6px 12px;
+    }
+
+    .live-status {
+      font-size: 10px;
+      font-family: 'Segoe UI', sans-serif;
+      color: #94a3b8;
+    }
+
+    .sound-toggle {
+      background: #1e293b;
+      color: #ffd700;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 3px 10px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .game-wrapper {
+      width: 100%;
+      height: 46%;
+      flex-shrink: 0;
+      position: relative;
+      background: linear-gradient(180deg, #2563eb 0%, #60a5fa 48%, #dbeafe 100%);
+      overflow: hidden;
+      border-top: 2px solid #222;
+      border-bottom: 1px solid #111;
+    }
+
+    canvas#gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-row-1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .win-card-barca {
+      background: linear-gradient(135deg, #1e3a8a 0%, #991b1b 100%);
+      border: 2px solid #facc15;
+      border-radius: 10px;
+      padding: 3px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 96px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.45);
+    }
+
+    .win-card-madrid {
+      background: linear-gradient(135deg, #ffffff 0%, #fef08a 100%);
+      border: 2px solid #eab308;
+      border-radius: 10px;
+      padding: 3px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 96px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.45);
+    }
+
+    .hud-crest {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #facc15;
+      background: rgba(15, 23, 42, 0.35);
+    }
+
+    .win-text-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .win-label-b { font-size: 8px; color: #facc15; }
+    .win-num-b { font-size: 16px; color: #ffffff; text-shadow: 1px 1px 0 #000; }
+
+    .win-label-m { font-size: 8px; color: #475569; }
+    .win-num-m { font-size: 16px; color: #0f172a; }
+
+    .pitch-map-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .pitch-map {
+      width: 100%;
+      height: 22px;
+      border-radius: 5px;
+      border: 2px solid #facc15;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .pitch-half-left {
+      width: 50%;
+      height: 100%;
+      background: repeating-linear-gradient(90deg, #16a34a, #16a34a 12px, #15803d 12px, #15803d 24px);
+      border-right: 1.5px solid rgba(255,255,255,0.85);
+    }
+
+    .pitch-half-right {
+      width: 50%;
+      height: 100%;
+      background: repeating-linear-gradient(90deg, #573728, #573728 12px, #44291d 12px, #44291d 24px);
+    }
+
+    .pitch-circle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.85);
+    }
+
+    .pitch-ball {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 13px;
+      filter: drop-shadow(0 1px 2px #000);
+    }
+
+    .meter-pill-track {
+      width: 100%;
+      position: relative;
+      height: 17px;
+      margin-top: 2px;
+    }
+
+    .meter-pill {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e3a8a;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      border-radius: 10px;
+      padding: 1px 8px;
+      font-size: 9.5px;
+      white-space: nowrap;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .meter-pill span {
+      color: #facc15;
+    }
+
+    .vs-bar-container {
+      width: 100%;
+      height: 20px;
+      background: #0f172a;
+      border-radius: 10px;
+      border: 2px solid #ffffff;
+      display: flex;
+      position: relative;
+      overflow: visible;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+    }
+
+    .vs-fill-barca {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, #1d4ed8 0%, #991b1b 100%);
+      border-radius: 8px 0 0 8px;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      font-size: 11px;
+      color: #ffffff;
+      text-shadow: 1px 1px 0 #000;
+      transition: width 0.15s ease-out;
+    }
+
+    .vs-fill-madrid {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, #e2e8f0 0%, #ffffff 100%);
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      font-size: 11px;
+      color: #0f172a;
+      transition: width 0.15s ease-out;
+    }
+
+    .vs-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 2px solid #facc15;
+      color: #ffffff;
+      font-size: 9.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.7);
+      transition: left 0.15s ease-out;
+      z-index: 12;
+    }
+
+    .supporters-side-left,
+    .supporters-side-right {
+      position: absolute;
+      top: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 106px;
+      pointer-events: none;
+      z-index: 11;
+    }
+
+    .supporters-side-left {
+      left: 6px;
+      align-items: flex-start;
+    }
+
+    .supporters-side-right {
+      right: 6px;
+      align-items: flex-end;
+    }
+
+    .supporter-chip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.85);
+      border-radius: 12px;
+      padding: 1.5px 6px 1.5px 2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.45);
+      max-width: 104px;
+    }
+
+    .supporters-side-right .supporter-chip {
+      flex-direction: row-reverse;
+      padding: 1.5px 2px 1.5px 6px;
+      border-color: rgba(56, 189, 248, 0.85);
+    }
+
+    .supporter-avatar-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.2px solid #ffd700;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      color: #ffffff;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .supporter-avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .supporter-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+      overflow: hidden;
+    }
+
+    .supporter-name {
+      font-size: 8px;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 68px;
+    }
+
+    .supporter-pts {
+      font-size: 7.5px;
+      color: #facc15;
+    }
+
+    .goat-lower-banner {
+      position: absolute;
+      top: 98px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffd700;
+      border: 1px solid rgba(250, 204, 21, 0.7);
+      border-radius: 7px;
+      padding: 1.5px 9px;
+      font-size: 9px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 9;
+      animation: goatDrift 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes goatDrift {
+      0% { transform: translateX(-60%); }
+      100% { transform: translateX(-40%); }
+    }
+
+    /* Transparent Centered Message Below Dirt Ground */
+    .event-banner {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: auto;
+      max-width: 94%;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 4px 10px;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+      font-size: 9.5px;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: bold;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    /* Transparent Gift Menu Photo Strip Locked Inside 9:16 Stream Frame */
+    .gift-legend {
+      width: 100%;
+      height: 62px;
+      flex-shrink: 0;
+      background: transparent;
+      padding: 2px 4px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .gift-menu-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+      display: block;
+      background: transparent;
+      mix-blend-mode: lighten;
+    }
+
+    /* Pure Black Area Inside 9:16 Frame */
+    .tiktok-chat-space {
+      flex: 1;
+      width: 100%;
+      background: #000000;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .btn {
+      padding: 7px 4px;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-b { background: #a50044; border: 1px solid #ff2a5f; }
+    .btn-m { background: #0284c7; border: 1px solid #38bdf8; }
+
+    .winner-overlay {
+      position: absolute;
+      top: 82px;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      z-index: 25;
+      text-align: center;
+    }
+    .winner-overlay img {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #facc15;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.7));
+      animation: popIn 0.35s ease-out;
+    }
+    .winner-overlay h1 {
+      font-size: 34px;
+      color: #ffffff;
+      -webkit-text-stroke: 2px #0f172a;
+      text-shadow: 0 4px 0 #0f172a, 0 0 22px #facc15;
+      letter-spacing: 1.5px;
+      line-height: 1.05;
+      animation: popIn 0.3s ease-out;
+    }
+    .winner-overlay .sub-win {
+      background: rgba(15, 23, 42, 0.88);
+      color: #facc15;
+      border: 1.5px solid #facc15;
+      border-radius: 12px;
+      padding: 2px 12px;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.35); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stream-container">
+  <div class="tiktok-top-safezone">
+    <span class="live-status" id="liveStatus">⚪ Local Mode</span>
+    <button class="sound-toggle" id="bgmBtn" onclick="toggleMusic()">🎵 BGM: ON</button>
+  </div>
+
+  <div class="game-wrapper">
+    <div class="hud-top">
+      <div class="hud-row-1">
+        <!-- Messi Leaderboard Card -->
+        <div class="win-card-barca">
+          <img id="hudMessiFace" class="hud-crest" src="messi_happy.png" alt="MESSI" />
+          <div class="win-text-col">
+            <span class="win-label-b">MESSI WINS</span>
+            <span class="win-num-b" id="barcaWins">11</span>
+          </div>
+        </div>
+
+        <!-- Center Pitch Mini-Map + Sliding Meter Pill -->
+        <div class="pitch-map-wrap">
+          <div class="pitch-map">
+            <div class="pitch-half-left"></div>
+            <div class="pitch-half-right"></div>
+            <div class="pitch-circle"></div>
+            <div class="pitch-ball" id="pitchBall">⚽</div>
+          </div>
+          <div class="meter-pill-track">
+            <div class="meter-pill" id="meterPill">2,000 m <span>▶</span></div>
+          </div>
+        </div>
+
+        <!-- Ronaldo Leaderboard Card -->
+        <div class="win-card-madrid">
+          <div class="win-text-col" style="text-align: right;">
+            <span class="win-label-m">CR7 WINS</span>
+            <span class="win-num-m" id="madridWins">9</span>
+          </div>
+          <img id="hudRonaldoFace" class="hud-crest" src="ronaldo_happy.png" alt="RONALDO" />
+        </div>
+      </div>
+
+      <!-- Full-Width VS Tug-of-War Power Bar -->
+      <div class="vs-bar-container">
+        <div class="vs-fill-barca" id="barLeft">🐐 <span id="barcaPower" style="margin-left:4px;">10</span></div>
+        <div class="vs-badge" id="vsBadge">VS</div>
+        <div class="vs-fill-madrid" id="barRight"><span id="madridPower" style="margin-right:4px;">10</span> 🐐</div>
+      </div>
+    </div>
+
+    <!-- Top Pushers Side Lists (Name + Avatar) -->
+    <div class="supporters-side-left" id="barcaSupporters"></div>
+    <div class="supporters-side-right" id="madridSupporters"></div>
+
+    <!-- Lower Drifting Title Below Balloon/Meter Zone -->
+    <div class="goat-lower-banner">🐐 WHO IS GOAT?</div>
+
+    <canvas id="gameCanvas" width="1440" height="1120"></canvas>
+
+    <!-- Transparent Centered Message Below Dirt Ground -->
+    <div class="event-banner" id="eventBanner">
+      🐐 WHO IS GOAT? Comment <b>"messi"</b> or <b>"ronaldo"</b>!
+    </div>
+
+    <!-- Winner & GOAT Overlay -->
+    <div class="winner-overlay" id="winnerOverlay">
+      <img id="winnerLogo" src="messi_happy.png" alt="Winner" />
+      <h1 id="winnerTitle">MESSI IS GOAT!</h1>
+      <div class="sub-win">⚽ GOL!</div>
+    </div>
+  </div>
+
+  <!-- Transparent Gift Menu Photo Strip Inside 9:16 Frame -->
+  <div class="gift-legend">
+    <img
+      id="giftMenuImg"
+      class="gift-menu-img"
+      src="gift menu.png"
+      alt="Messi vs Ronaldo Gift Menu"
+    />
+  </div>
+<audio id="bgMusic" src="background music.mp3" loop preload="auto"></audio>
+<audio id="whistleAudio" src="sithi.mp3" preload="auto"></audio>
+
+<script>
+  const isObs = window.location.search.includes('obs=1');
+  if (isObs) {
+    document.getElementById('bgmBtn').style.display = 'none';
+    document.getElementById('liveStatus').style.display = 'none';
+  }
+
+  // --- MAKE GIFT MENU PHOTO BACKGROUND TRANSPARENT & AUTO-CROP EMPTY BLACK MARGINS ---
+  function prepareTransparentGiftMenu(imgEl) {
+    if (!imgEl) return;
+    const raw = new Image();
+    raw.src = imgEl.getAttribute('src') || 'gift menu.png';
+    raw.onload = () => {
+      const off = document.createElement('canvas');
+      off.width = raw.width;
+      off.height = raw.height;
+      const octx = off.getContext('2d');
+      octx.drawImage(raw, 0, 0);
+
+      try {
+        const imgData = octx.getImageData(0, 0, off.width, off.height);
+        const data = imgData.data;
+        let minX = off.width, minY = off.height, maxX = 0, maxY = 0;
+
+        for (let y = 0; y < off.height; y++) {
+          for (let x = 0; x < off.width; x++) {
+            const p = (y * off.width + x) * 4;
+            const r = data[p], g = data[p + 1], b = data[p + 2];
+            const brightness = Math.max(r, g, b);
+            if (brightness < 24) {
+              data[p + 3] = 0;
+            } else {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        octx.putImageData(imgData, 0, 0);
+
+        if (maxX > minX && maxY > minY) {
+          const pad = 6;
+          const sx = Math.max(0, minX - pad);
+          const sy = Math.max(0, minY - pad);
+          const sw = Math.min(off.width - sx, maxX - minX + pad * 2);
+          const sh = Math.min(off.height - sy, maxY - minY + pad * 2);
+
+          const cropped = document.createElement('canvas');
+          cropped.width = sw;
+          cropped.height = sh;
+          cropped.getContext('2d').drawImage(off, sx, sy, sw, sh, 0, 0, sw, sh);
+          imgEl.src = cropped.toDataURL('image/png');
+        } else {
+          imgEl.src = off.toDataURL('image/png');
+        }
+      } catch (_) {}
+    };
+  }
+  prepareTransparentGiftMenu(document.getElementById('giftMenuImg'));
+
+  // --- BACKGROUND MUSIC + REFEREE WHISTLE ON GOAL ---
+  const bgMusic = document.getElementById('bgMusic');
+  const whistleAudio = document.getElementById('whistleAudio');
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  bgMusic.volume = 0.5;
+  let musicEnabled = true;
+
+  function startMusic() {
+    if (musicEnabled && bgMusic.paused) {
+      bgMusic.play().catch(() => {});
+    }
+  }
+
+  function toggleMusic() {
+    musicEnabled = !musicEnabled;
+    if (musicEnabled) {
+      bgMusic.play().catch(() => {});
+      document.getElementById('bgmBtn').innerText = '🎵 BGM: ON';
+    } else {
+      bgMusic.pause();
+      document.getElementById('bgmBtn').innerText = '🔇 BGM: OFF';
+    }
+  }
+
+  function playRefereeWhistle() {
+    if (!musicEnabled) return;
+
+    whistleAudio.currentTime = 0;
+    whistleAudio.play().catch(() => {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      const mainGain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(2820, now);
+      osc.frequency.linearRampToValueAtTime(2950, now + 0.15);
+      osc.frequency.setValueAtTime(2880, now + 0.55);
+
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(38, now);
+      lfoGain.gain.setValueAtTime(110, now);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      mainGain.gain.setValueAtTime(0.01, now);
+      mainGain.gain.linearRampToValueAtTime(0.24, now + 0.04);
+      mainGain.gain.setValueAtTime(0.22, now + 0.65);
+      mainGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+
+      osc.connect(mainGain);
+      mainGain.connect(audioCtx.destination);
+
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + 0.95);
+      lfo.stop(now + 0.95);
+    });
+  }
+
+  window.addEventListener('load', startMusic);
+  window.addEventListener('pointerdown', startMusic, { once: true });
+  window.addEventListener('keydown', startMusic, { once: true });
+
+  // --- WEBSOCKET CONNECTION ---
+  function connectWebSocket() {
+    if (!window.location.host) return;
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const ws = new WebSocket(`${protocol}//${window.location.host}`);
+
+    ws.onopen = () => {
+      document.getElementById('liveStatus').innerText = '🟢 Server Ready';
+    };
+
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      if (data.type === 'spawn') {
+        spawnVehicle(data.team, data.vehicle, data.user, data.avatar || '', data.coins || 0);
+      } else if (data.type === 'status') {
+        document.getElementById('liveStatus').innerText = data.connected
+          ? `🔴 LIVE: @${data.user}`
+          : '🟡 Waiting for LIVE...';
+      }
+    };
+
+    ws.onclose = () => {
+      document.getElementById('liveStatus').innerText = '⚪ Reconnecting...';
+      setTimeout(connectWebSocket, 3000);
+    };
+  }
+  connectWebSocket();
+
+  // --- CACHE REAL TIKTOK VIEWER PROFILE PICTURES ---
+  const avatarImageCache = new Map();
+
+  function getCachedAvatarImage(url) {
+    if (!url) return null;
+    if (avatarImageCache.has(url)) return avatarImageCache.get(url);
+
+    const entry = { img: new Image(), loaded: false };
+    entry.img.crossOrigin = 'anonymous';
+    entry.img.onload = () => { entry.loaded = true; };
+    entry.img.src = url;
+    avatarImageCache.set(url, entry);
+    return entry;
+  }
+
+  // --- TRANSPARENT BACKGROUND HELPER ---
+  function loadTransparentImage(src, onReady) {
+    const img = new Image();
+    img.src = src;
+    img.onload = () => {
+      const off = document.createElement('canvas');
+      off.width = img.width;
+      off.height = img.height;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0);
+
+      try {
+        const imgData = octx.getImageData(0, 0, off.width, off.height);
+        const data = imgData.data;
+        const w = off.width;
+        const h = off.height;
+        const visited = new Uint8Array(w * h);
+        const stack = [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1]];
+
+        while (stack.length > 0) {
+          const [x, y] = stack.pop();
+          if (x < 0 || x >= w || y < 0 || y >= h) continue;
+          const idx = y * w + x;
+          if (visited[idx]) continue;
+          visited[idx] = 1;
+
+          const p = idx * 4;
+          const r = data[p], g = data[p + 1], b = data[p + 2];
+          const isNeutralLight = r > 195 && g > 195 && b > 195 && Math.abs(r - g) < 18 && Math.abs(g - b) < 18;
+          if (isNeutralLight) {
+            data[p + 3] = 0;
+            stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+          }
+        }
+        octx.putImageData(imgData, 0, 0);
+        onReady(off);
+      } catch (e) {
+        onReady(img);
+      }
+    };
+  }
+
+  let fcbDrawable = null;
+  let realDrawable = null;
+
+  const faceSprites = {
+    messiHappy: null,
+    messiSad: null,
+    ronaldoHappy: null,
+    ronaldoSad: null
+  };
+
+  const faceDataUrls = {
+    messiHappy: 'messi_happy.png',
+    messiSad: 'messi_sad.png',
+    ronaldoHappy: 'ronaldo_happy.png',
+    ronaldoSad: 'ronaldo_sad.png'
+  };
+
+  const vehicleSprites = {
+    barcaCar: null,
+    madridCar: null,
+    barcaBus: null,
+    madridBus: null
+  };
+
+  const stadiumBg = new Image();
+  stadiumBg.src = 'stadium_bg.png';
+
+  loadTransparentImage('fcb.jpg', (res) => { fcbDrawable = res; });
+
+  const rawRealImg = new Image();
+  rawRealImg.src = 'real.png';
+  rawRealImg.onload = () => { realDrawable = rawRealImg; };
+
+  loadTransparentImage('messi_happy.png', (res) => {
+    faceSprites.messiHappy = res;
+    if (res.toDataURL) faceDataUrls.messiHappy = res.toDataURL();
+  });
+  loadTransparentImage('messi_sad.png', (res) => {
+    faceSprites.messiSad = res;
+    if (res.toDataURL) faceDataUrls.messiSad = res.toDataURL();
+  });
+  loadTransparentImage('ronaldo_happy.png', (res) => {
+    faceSprites.ronaldoHappy = res;
+    if (res.toDataURL) faceDataUrls.ronaldoHappy = res.toDataURL();
+  });
+  loadTransparentImage('ronaldo_sad.png', (res) => {
+    faceSprites.ronaldoSad = res;
+    if (res.toDataURL) faceDataUrls.ronaldoSad = res.toDataURL();
+  });
+
+  loadTransparentImage('barca_car.png', (res) => { vehicleSprites.barcaCar = res; });
+  loadTransparentImage('madrid_car.png', (res) => { vehicleSprites.madridCar = res; });
+  loadTransparentImage('barca_bus.png', (res) => { vehicleSprites.barcaBus = res; });
+  loadTransparentImage('madrid_bus.png', (res) => { vehicleSprites.madridBus = res; });
+
+  function syncLeaderboardFaces(barcaMood, madridMood) {
+    const messiEl = document.getElementById('hudMessiFace');
+    const ronaldoEl = document.getElementById('hudRonaldoFace');
+
+    const desiredMessiSrc = barcaMood === 'sad' ? faceDataUrls.messiSad : faceDataUrls.messiHappy;
+    const desiredRonaldoSrc = madridMood === 'sad' ? faceDataUrls.ronaldoSad : faceDataUrls.ronaldoHappy;
+
+    if (messiEl && messiEl.getAttribute('data-mood') !== barcaMood) {
+      messiEl.setAttribute('data-mood', barcaMood);
+      messiEl.src = desiredMessiSrc;
+    }
+    if (ronaldoEl && ronaldoEl.getAttribute('data-mood') !== madridMood) {
+      ronaldoEl.setAttribute('data-mood', madridMood);
+      ronaldoEl.src = desiredRonaldoSrc;
+    }
+  }
+
+  // --- GAME STATE ---
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const VIEW_W = 720;
+  const VIEW_H = 560;
+  const RENDER_SCALE = 2;
+
+  const PIXELS_PER_METER = 1.6;
+  const START_METERS = 2000;
+  const MAX_METERS = 4000;
+  const MAX_POST_HP = 2000;
+
+  const CAR_WIDTH = 96;
+  const CAR_HEIGHT = 42;
+  const BUS_WIDTH = 114;
+  const BUS_HEIGHT = 54;
+  const BUS_STEP = 68;
+
+  const AVATAR_COLORS = ['#1d4ed8', '#ec4899', '#059669', '#d97706', '#7c3aed', '#dc2626', '#0284c7'];
+
+  let clashMeters = START_METERS;
+  let barcaPostHP = MAX_POST_HP;
+  let madridPostHP = MAX_POST_HP;
+
+  let barcaWins = 11;
+  let madridWins = 9;
+  let roundActive = true;
+  let roundWinner = null;
+  let winAnimTimer = 0;
+  let wheelAngle = 0;
+  let planeX = -220;
+  let shakeTimer = 0;
+  let frameCount = 0;
+  let currentCamX = null;
+
+  let vehicles = [];
+  let particles = [];
+  let floatingTexts = [];
+  let confetti = [];
+  let lastSupporterSignature = '';
+
+  function getAvatarColor(name) {
+    let hash = 0;
+    for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+    return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+  }
+
+  function renderSupporterLists(barcaList, madridList) {
+    const barcaTop = barcaList.filter(v => !v.isCaptain).sort((a, b) => b.power - a.power).slice(0, 3);
+    const madridTop = madridList.filter(v => !v.isCaptain).sort((a, b) => b.power - a.power).slice(0, 3);
+
+    const sig = JSON.stringify({
+      b: barcaTop.map(x => [x.user, x.power, x.avatarUrl]),
+      m: madridTop.map(x => [x.user, x.power, x.avatarUrl])
+    });
+    if (sig === lastSupporterSignature) return;
+    lastSupporterSignature = sig;
+
+    const buildChips = (list) => list.map((v, i) => {
+      const safeName = String(v.user || 'Viewer').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const initial = safeName.charAt(0).toUpperCase() || 'U';
+      const crown = i === 0 ? '👑 ' : '';
+      const avatarHtml = v.avatarUrl
+        ? `<img src="${v.avatarUrl}" alt="${safeName}" onerror="this.style.display='none';this.parentNode.innerText='${initial}';" />`
+        : initial;
+
+      return `
+        <div class="supporter-chip">
+          <div class="supporter-avatar-circle" style="background:${v.avatarColor || '#1d4ed8'};">${avatarHtml}</div>
+          <div class="supporter-meta">
+            <span class="supporter-name">${crown}${safeName}</span>
+            <span class="supporter-pts">+${v.power}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('barcaSupporters').innerHTML = buildChips(barcaTop);
+    document.getElementById('madridSupporters').innerHTML = buildChips(madridTop);
+  }
+
+  function initRound() {
+    clashMeters = START_METERS;
+    barcaPostHP = MAX_POST_HP;
+    madridPostHP = MAX_POST_HP;
+    roundActive = true;
+    roundWinner = null;
+    winAnimTimer = 0;
+    currentCamX = null;
+    lastSupporterSignature = '';
+    confetti = [];
+    document.getElementById('winnerOverlay').style.display = 'none';
+
+    vehicles = [
+      { team: 'barca', type: 'car', power: 10, coins: 999999, user: 'MESSI', isCaptain: true, width: CAR_WIDTH, height: CAR_HEIGHT, bounceOffset: 0 },
+      { team: 'madrid', type: 'car', power: 10, coins: 999999, user: 'RONALDO', isCaptain: true, width: CAR_WIDTH, height: CAR_HEIGHT, bounceOffset: 0 }
+    ];
+    renderSupporterLists([], []);
+  }
+
+  function spawnVehicle(team, type, username, avatarUrl = '', coins = 0) {
+    if (!roundActive) return;
+    startMusic();
+
+    const powerMap = {
+      car:    30,
+      van:    30,
+      bus:    30,
+      bigbus: 50,
+      mega:   150,
+      boss:   500
+    };
+
+    const power = powerMap[type] || 30;
+    if (avatarUrl) getCachedAvatarImage(avatarUrl);
+
+    const existingBus = vehicles.find(v => v.team === team && !v.isCaptain && v.user === username);
+    if (existingBus) {
+      existingBus.power += power;
+      existingBus.coins += coins;
+      if (avatarUrl) existingBus.avatarUrl = avatarUrl;
+      existingBus.bounceOffset = -6;
+    } else {
+      vehicles.push({
+        team,
+        type: 'bus',
+        power,
+        coins,
+        user: username,
+        avatarUrl,
+        avatarColor: getAvatarColor(username),
+        isCaptain: false,
+        width: BUS_WIDTH,
+        height: BUS_HEIGHT,
+        bounceOffset: -6
+      });
+    }
+
+    shakeTimer = Math.min(2.5, Math.max(shakeTimer, power >= 150 ? 2.5 : 1.2));
+
+    const screenClashX = worldToScreenX(clashMeters * PIXELS_PER_METER);
+    floatingTexts.push({
+      x: team === 'barca' ? screenClashX - 65 : screenClashX + 65,
+      y: 310,
+      text: coins > 0 ? `+${power} (${coins}🪙)` : `+${power} BUS!`,
+      color: team === 'barca' ? '#ff2a5f' : '#38bdf8',
+      life: 50
+    });
+
+    const starLabel = team === 'barca' ? 'MESSI' : 'RONALDO';
+    document.getElementById('eventBanner').innerHTML =
+      `🐐 <b>@${username}</b> pushed for <b>${starLabel}</b> (+${power})!`;
+  }
+
+  function triggerGoalCelebration(winnerTeam) {
+    roundActive = false;
+    roundWinner = winnerTeam;
+    winAnimTimer = 1;
+    shakeTimer = 6;
+    playRefereeWhistle();
+
+    if (winnerTeam === 'barca') {
+      barcaWins++;
+      document.getElementById('winnerLogo').src = faceDataUrls.messiHappy;
+      document.getElementById('winnerTitle').innerText = 'MESSI IS GOAT!';
+    } else {
+      madridWins++;
+      document.getElementById('winnerLogo').src = faceDataUrls.ronaldoHappy;
+      document.getElementById('winnerTitle').innerText = 'RONALDO IS GOAT!';
+    }
+    document.getElementById('winnerOverlay').style.display = 'flex';
+
+    const confColors = ['#facc15', '#ff2a5f', '#38bdf8', '#4ade80', '#ffffff', '#a855f7'];
+    for (let i = 0; i < 45; i++) {
+      confetti.push({
+        x: 120 + Math.random() * 480,
+        y: 120 + Math.random() * 80,
+        vx: (Math.random() - 0.5) * 8,
+        vy: -Math.random() * 5 - 2,
+        w: 7 + Math.random() * 5,
+        h: 4 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.22,
+        color: confColors[i % confColors.length]
+      });
+    }
+
+    setTimeout(initRound, 3600);
+  }
+
+  function getCameraX() {
+    const clashWorldX = clashMeters * PIXELS_PER_METER;
+    const minCam = -140;
+    const maxCam = MAX_METERS * PIXELS_PER_METER - VIEW_W + 140;
+    const targetCam = Math.max(minCam, Math.min(maxCam, clashWorldX - VIEW_W / 2));
+
+    if (currentCamX === null) {
+      currentCamX = targetCam;
+    } else {
+      currentCamX += (targetCam - currentCamX) * 0.24;
+    }
+    return currentCamX;
+  }
+
+  function worldToScreenX(wx) {
+    return wx - getCameraX();
+  }
+
+  function getGroundY(worldX) {
+    return 442 + Math.sin(worldX * 0.009) * 12;
+  }
+
+  function getGroundAngle(worldX) {
+    const y1 = getGroundY(worldX - 18);
+    const y2 = getGroundY(worldX + 18);
+    return Math.atan2(y2 - y1, 36);
+  }
+
+  function drawStarFace(player, mood, size = 56) {
+    const isHappy = mood !== 'sad';
+    const sprite = player === 'messi'
+      ? (isHappy ? faceSprites.messiHappy : faceSprites.messiSad)
+      : (isHappy ? faceSprites.ronaldoHappy : faceSprites.ronaldoSad);
+
+    ctx.save();
+    if (sprite) {
+      ctx.drawImage(sprite, -size * 0.45, -size * 0.86, size, size);
+    } else {
+      ctx.fillStyle = '#f1c27d';
+      ctx.beginPath();
+      ctx.arc(0, -18, size * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawEnvironment(camX) {
+    if (stadiumBg.complete && stadiumBg.naturalWidth > 0) {
+      ctx.drawImage(stadiumBg, 0, 0, VIEW_W, VIEW_H);
+    } else {
+      ctx.fillStyle = '#93c5fd';
+      ctx.fillRect(0, 325, VIEW_W, 130);
+      const crowdColors = ['#ef4444', '#facc15', '#ffffff', '#3b82f6', '#f97316'];
+      for (let sx = 0; sx < VIEW_W + 16; sx += 16) {
+        for (let row = 0; row < 4; row++) {
+          const colorIdx = Math.abs((sx / 16 + row * 3)) % crowdColors.length;
+          ctx.fillStyle = crowdColors[colorIdx];
+          ctx.beginPath();
+          ctx.arc(sx, 355 + row * 14, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    planeX += 1.2;
+    if (planeX > VIEW_W + 280) planeX = -260;
+
+    ctx.save();
+    ctx.translate(planeX, 152);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-205, -15, 165, 28);
+    ctx.strokeStyle = '#ff2a5f';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(-205, -15, 165, 28);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 12px Arial';
+    ctx.fillText('🐐 WHO IS GOAT?', -197, 3);
+    ctx.beginPath();
+    ctx.moveTo(-40, 0);
+    ctx.lineTo(-18, 0);
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.ellipse(12, 0, 26, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-10, -4);
+    ctx.lineTo(-18, -16);
+    ctx.lineTo(-2, -4);
+    ctx.fill();
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(38, -12, 3, 20);
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.moveTo(0, VIEW_H);
+    for (let sx = 0; sx <= VIEW_W + 10; sx += 10) {
+      const wx = camX + sx;
+      ctx.lineTo(sx, getGroundY(wx));
+    }
+    ctx.lineTo(VIEW_W, VIEW_H);
+    ctx.closePath();
+    const dirtGrad = ctx.createLinearGradient(0, 425, 0, VIEW_H);
+    dirtGrad.addColorStop(0, '#a14a12');
+    dirtGrad.addColorStop(0.35, '#7c320b');
+    dirtGrad.addColorStop(1, '#3b1504');
+    ctx.fillStyle = dirtGrad;
+    ctx.fill();
+
+    ctx.beginPath();
+    for (let sx = 0; sx <= VIEW_W + 10; sx += 10) {
+      const wx = camX + sx;
+      const y = getGroundY(wx) + 52;
+      if (sx === 0) ctx.moveTo(sx, y);
+      else ctx.lineTo(sx, y);
+    }
+    ctx.lineTo(VIEW_W, VIEW_H);
+    ctx.lineTo(0, VIEW_H);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(20, 8, 2, 0.28)';
+    ctx.fill();
+
+    const cellSize = 68;
+    const firstCellX = Math.floor(camX / cellSize) * cellSize;
+    for (let wx = firstCellX; wx <= camX + VIEW_W + cellSize; wx += cellSize) {
+      const idx = Math.floor(wx / cellSize);
+      const sx = wx - camX;
+      const baseGy = getGroundY(wx);
+
+      const r1Y = baseGy + 24 + (Math.abs(idx * 17) % 18);
+      const r1Size = 5 + (Math.abs(idx * 7) % 5);
+      ctx.fillStyle = 'rgba(41, 18, 6, 0.48)';
+      ctx.beginPath();
+      ctx.ellipse(sx + 14, r1Y, r1Size * 1.25, r1Size * 0.85, (idx % 5) * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.16)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      const r2Y = baseGy + 56 + (Math.abs(idx * 29) % 24);
+      const r2Size = 3.5 + (Math.abs(idx * 11) % 4);
+      ctx.fillStyle = 'rgba(28, 12, 4, 0.42)';
+      ctx.beginPath();
+      ctx.arc(sx + 42, r2Y, r2Size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.beginPath();
+    for (let sx = 0; sx <= VIEW_W + 10; sx += 10) {
+      const wx = camX + sx;
+      const y = getGroundY(wx);
+      if (sx === 0) ctx.moveTo(sx, y);
+      else ctx.lineTo(sx, y);
+    }
+    ctx.lineWidth = 14;
+    ctx.strokeStyle = '#16a34a';
+    ctx.stroke();
+
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#4ade80';
+    ctx.stroke();
+
+    for (let m = 500; m < MAX_METERS; m += 500) {
+      const wx = m * PIXELS_PER_METER;
+      const sx = wx - camX;
+      if (sx > -50 && sx < VIEW_W + 50) {
+        const gy = getGroundY(wx);
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(sx - 2, gy - 34, 4, 34);
+        ctx.fillStyle = m === START_METERS ? '#facc15' : '#0f172a';
+        ctx.fillRect(sx - 26, gy - 52, 52, 18);
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(sx - 26, gy - 52, 52, 18);
+        ctx.fillStyle = m === START_METERS ? '#000' : '#fff';
+        ctx.font = 'bold 9px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${m}m`, sx, gy - 40);
+      }
+    }
+
+    drawGoalPostGate(0, barcaPostHP, 'barca', camX);
+    drawGoalPostGate(MAX_METERS * PIXELS_PER_METER, madridPostHP, 'madrid', camX);
+  }
+
+  function drawGoalPostGate(worldX, hp, defenderTeam, camX) {
+    const sx = worldX - camX;
+    if (sx < -160 || sx > VIEW_W + 160) return;
+
+    const gy = getGroundY(worldX);
+    const isHit = (defenderTeam === 'madrid' && clashMeters >= MAX_METERS - 2 && roundActive) ||
+                  (defenderTeam === 'barca' && clashMeters <= 2 && roundActive);
+
+    ctx.save();
+    const hitShakeX = isHit ? (Math.random() - 0.5) * 3 : 0;
+    const hitShakeY = isHit ? (Math.random() - 0.5) * 2 : 0;
+    ctx.translate(sx + hitShakeX, gy + hitShakeY);
+
+    const gateW = 58;
+    const gateH = 115;
+    const xStart = defenderTeam === 'madrid' ? 0 : -gateW;
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+    ctx.fillRect(xStart, -gateH, gateW, gateH);
+
+    const postX = defenderTeam === 'madrid' ? 0 : -14;
+    const segH = 14;
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#0f172a';
+      ctx.fillRect(postX, -gateH + i * segH, 14, segH);
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(xStart, -gateH - 12, gateW, 14);
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(xStart, -gateH - 12, gateW, 14);
+
+    if (hp > 0) {
+      const hpPct = Math.max(0, hp / MAX_POST_HP);
+      const barW = 94;
+      const barH = 26;
+      const rawCenterX = xStart + gateW / 2;
+      const clampedCenterX = Math.max(barW / 2 + 10, Math.min(VIEW_W - barW / 2 - 10, sx + rawCenterX)) - sx;
+      const barX = clampedCenterX - barW / 2;
+      const barY = -gateH - 48;
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.96)';
+      ctx.beginPath();
+      ctx.roundRect(barX, barY, barW, barH, 13);
+      ctx.fill();
+
+      ctx.fillStyle = hpPct > 0.35 ? '#dc2626' : '#ea580c';
+      ctx.beginPath();
+      ctx.roundRect(barX + 2, barY + 2, (barW - 4) * hpPct, barH - 4, 11);
+      ctx.fill();
+
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(barX, barY, barW, barH, 13);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 3;
+      ctx.font = 'bold 12px Arial Black';
+      ctx.textAlign = 'center';
+      const hpLabel = `♥ ${Math.ceil(hp)}`;
+      ctx.strokeText(hpLabel, barX + barW / 2, barY + 17);
+      ctx.fillText(hpLabel, barX + barW / 2, barY + 17);
+    }
+
+    ctx.restore();
+  }
+
+  function drawBusStarBadge(isBarca, mood, cx, cy, size) {
+    const sprite = isBarca
+      ? (mood !== 'sad' ? faceSprites.messiHappy : faceSprites.messiSad)
+      : (mood !== 'sad' ? faceSprites.ronaldoHappy : faceSprites.ronaldoSad);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (!isBarca) ctx.scale(-1, 1);
+
+    const r = size * 0.56;
+    ctx.fillStyle = isBarca ? 'rgba(0, 20, 50, 0.78)' : 'rgba(255, 255, 255, 0.92)';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    if (sprite) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, 0, r - 1.5, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(sprite, -r, -r + 2, r * 2, r * 2);
+      ctx.restore();
+    } else {
+      const fallback = isBarca ? fcbDrawable : realDrawable;
+      if (fallback) {
+        ctx.drawImage(fallback, -size / 2, -size / 2, size, size);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function drawCircularViewerBadge(v, yTop, rankIndex) {
+    const isTopGifter = v.coins > 0 && rankIndex <= 3;
+    const r = isTopGifter ? 19 : 16;
+    const cy = yTop - 24;
+
+    ctx.save();
+
+    const avatarEntry = getCachedAvatarImage(v.avatarUrl);
+    if (avatarEntry && avatarEntry.loaded) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, cy, r, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(avatarEntry.img, -r, cy - r, r * 2, r * 2);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = v.avatarColor || '#1d4ed8';
+      ctx.beginPath();
+      ctx.arc(0, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      const initial = (v.user || 'U').charAt(0).toUpperCase();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 13px Arial Black';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(initial, 0, cy);
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    ctx.beginPath();
+    ctx.arc(0, cy, r, 0, Math.PI * 2);
+    ctx.lineWidth = isTopGifter ? 3 : 2.2;
+    ctx.strokeStyle = isTopGifter ? '#ffd700' : '#facc15';
+    ctx.stroke();
+
+    if (rankIndex === 1 && v.coins > 0) {
+      ctx.font = '12px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('👑', 0, cy - r - 2);
+    }
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    ctx.beginPath();
+    ctx.roundRect(-18, cy + r - 4, 36, 12, 6);
+    ctx.fill();
+    ctx.fillStyle = '#facc15';
+    ctx.font = 'bold 8.5px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(`+${v.power}`, 0, cy + r + 5);
+
+    ctx.restore();
+  }
+
+  function drawVehicle(v, frontWorldX, camX, barcaMood, madridMood, rankIndex) {
+    const isBarca = v.team === 'barca';
+    const teamMood = isBarca ? barcaMood : madridMood;
+    let baseWorldX = isBarca ? frontWorldX - v.width : frontWorldX;
+    let extraLiftY = 0;
+    let flipAngle = 0;
+
+    if (!roundActive && roundWinner && v.isCaptain) {
+      const flipDuration = 42;
+      const t = Math.min(1, winAnimTimer / flipDuration);
+
+      if (v.team !== roundWinner) {
+        const jumpArc = Math.sin(t * Math.PI);
+        extraLiftY = -jumpArc * 115;
+        flipAngle = (isBarca ? -1 : 1) * (t * Math.PI * 2);
+        const knockback = Math.min(1, winAnimTimer / 45) * 65;
+        baseWorldX += isBarca ? -knockback : knockback;
+      } else {
+        const enterDist = Math.min(1, winAnimTimer / 35) * 52;
+        baseWorldX += isBarca ? enterDist : -enterDist;
+      }
+    }
+
+    const centerWorldX = baseWorldX + v.width / 2;
+    const screenCenterX = centerWorldX - camX;
+
+    if (screenCenterX < -140 || screenCenterX > VIEW_W + 140) return false;
+
+    const groundY = getGroundY(centerWorldX);
+    const slopeAngle = getGroundAngle(centerWorldX);
+
+    if (v.bounceOffset < 0) v.bounceOffset = Math.min(0, v.bounceOffset + 0.8);
+
+    ctx.save();
+    const pivotY = groundY - 23 + v.bounceOffset + extraLiftY;
+    ctx.translate(screenCenterX, pivotY);
+    ctx.rotate(slopeAngle + flipAngle);
+    ctx.translate(0, 9);
+
+    if (!isBarca) ctx.scale(-1, 1);
+
+    const hw = v.width / 2;
+    const h = v.height;
+
+    if (v.type === 'car') {
+      ctx.save();
+      ctx.translate(-5, -h * 0.34);
+      drawStarFace(isBarca ? 'messi' : 'ronaldo', teamMood, 56);
+      ctx.restore();
+
+      const carImg = isBarca ? vehicleSprites.barcaCar : vehicleSprites.madridCar;
+      if (carImg) {
+        ctx.drawImage(carImg, -hw - 8, -h * 1.12, v.width + 16, h * 1.62);
+      } else {
+        ctx.fillStyle = isBarca ? '#a50044' : '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(-hw, -h * 0.62, v.width, h * 0.62, 8);
+        ctx.fill();
+      }
+
+      drawBusStarBadge(isBarca, teamMood, -3, -h * 0.24, 18);
+
+      drawWheel(-hw * 0.54, 0, 13, isBarca ? wheelAngle : -wheelAngle);
+      drawWheel(hw * 0.60, 0, 13, isBarca ? wheelAngle : -wheelAngle);
+
+    } else {
+      const busImg = isBarca ? vehicleSprites.barcaBus : vehicleSprites.madridBus;
+      if (busImg) {
+        ctx.drawImage(busImg, -hw - 7, -h * 1.06, v.width + 14, h * 1.48);
+      } else {
+        ctx.fillStyle = isBarca ? '#004d98' : '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(-hw, -h, v.width, h, [8, 16, 4, 4]);
+        ctx.fill();
+      }
+
+      drawBusStarBadge(isBarca, teamMood, -8, -h * 0.32, 26);
+
+      if (!isBarca) ctx.scale(-1, 1);
+      drawCircularViewerBadge(v, -h, rankIndex);
+      if (!isBarca) ctx.scale(-1, 1);
+
+      drawWheel(-hw * 0.52, 0, 15, isBarca ? wheelAngle : -wheelAngle);
+      drawWheel(hw * 0.38, 0, 15, isBarca ? wheelAngle : -wheelAngle);
+    }
+
+    ctx.restore();
+
+    if (frameCount % 8 === 0 && roundActive) {
+      particles.push({
+        x: isBarca ? screenCenterX - hw : screenCenterX + hw,
+        y: groundY - 14,
+        vx: isBarca ? -1.4 : 1.4,
+        vy: -0.6 - Math.random() * 0.6,
+        r: 3 + Math.random() * 2.5,
+        color: 'rgba(255, 220, 120, 0.7)',
+        life: 20
+      });
+    }
+
+    return true;
+  }
+
+  function drawOffscreenConvoyBadge(side, count) {
+    if (count <= 0) return;
+    const isLeft = side === 'barca';
+    const pillW = 86;
+    const pillH = 26;
+    const x = isLeft ? 12 : VIEW_W - pillW - 12;
+    const y = VIEW_H - 42;
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    ctx.beginPath();
+    ctx.roundRect(x, y, pillW, pillH, 13);
+    ctx.fill();
+
+    ctx.strokeStyle = isLeft ? '#ff2a5f' : '#facc15';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 12px Arial Black';
+    ctx.textAlign = 'center';
+    const label = isLeft ? `◀ 🚌 ×${count}` : `×${count} 🚌 ▶`;
+    ctx.fillText(label, x + pillW / 2, y + 17);
+    ctx.restore();
+  }
+
+  function drawWheel(wx, wy, r, angle) {
+    ctx.save();
+    ctx.translate(wx, wy);
+    ctx.rotate(angle);
+    ctx.fillStyle = '#090d16';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(-r + 3, 0);
+    ctx.lineTo(r - 3, 0);
+    ctx.moveTo(0, -r + 3);
+    ctx.lineTo(0, r - 3);
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function updateAndDrawEffects(clashScreenX, clashWorldX) {
+    if (roundActive) {
+      const clashY = getGroundY(clashWorldX) - 22;
+      if (frameCount % 3 === 0) {
+        particles.push({
+          x: clashScreenX + (Math.random() - 0.5) * 10,
+          y: clashY + (Math.random() - 0.5) * 12,
+          vx: (Math.random() - 0.5) * 3,
+          vy: -Math.random() * 2.2 - 0.6,
+          r: Math.random() * 2 + 1.2,
+          color: Math.random() > 0.35 ? '#facc15' : '#fb923c',
+          life: 12
+        });
+      }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life--;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const ft = floatingTexts[i];
+      ft.y -= 0.9;
+      ft.life--;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, ft.life / 18);
+      ctx.font = 'bold 14px Arial Black';
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 3;
+      ctx.strokeText(ft.text, ft.x, ft.y);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+      if (ft.life <= 0) floatingTexts.splice(i, 1);
+    }
+
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const c = confetti[i];
+      c.x += c.vx;
+      c.y += c.vy;
+      c.vy += 0.18;
+      c.rot += c.vrot;
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      ctx.restore();
+      if (c.y > VIEW_H + 20) confetti.splice(i, 1);
+    }
+  }
+
+  function getSortedTeamConvoy(team) {
+    const captain = vehicles.find(v => v.team === team && v.isCaptain);
+    const buses = vehicles
+      .filter(v => v.team === team && !v.isCaptain)
+      .sort((a, b) => (b.coins - a.coins) || (b.power - a.power));
+    return captain ? [captain, ...buses] : buses;
+  }
+
+  function update() {
+    frameCount++;
+    ctx.save();
+    ctx.scale(RENDER_SCALE, RENDER_SCALE);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    if (shakeTimer > 0) {
+      const sx = (Math.random() - 0.5) * shakeTimer;
+      const sy = (Math.random() - 0.5) * shakeTimer;
+      ctx.translate(sx, sy);
+      shakeTimer *= 0.85;
+      if (shakeTimer < 0.25) shakeTimer = 0;
+    }
+
+    ctx.clearRect(-20, -20, VIEW_W + 40, VIEW_H + 40);
+
+    const barcaList = getSortedTeamConvoy('barca');
+    const madridList = getSortedTeamConvoy('madrid');
+
+    renderSupporterLists(barcaList, madridList);
+
+    const barcaTotal = barcaList.reduce((sum, v) => sum + v.power, 0);
+    const madridTotal = madridList.reduce((sum, v) => sum + v.power, 0);
+
+    let barcaMood = 'neutral';
+    let madridMood = 'neutral';
+    if (roundWinner === 'barca' || barcaTotal > madridTotal) {
+      barcaMood = 'happy';
+      madridMood = 'sad';
+    } else if (roundWinner === 'madrid' || madridTotal > barcaTotal) {
+      madridMood = 'happy';
+      barcaMood = 'sad';
+    }
+
+    syncLeaderboardFaces(barcaMood, madridMood);
+
+    if (roundActive) {
+      const diff = barcaTotal - madridTotal;
+      const totalCombinedPower = Math.max(1, barcaTotal + madridTotal);
+
+      const barcaSupporters = barcaList.filter(v => !v.isCaptain).length;
+      const madridSupporters = madridList.filter(v => !v.isCaptain).length;
+      const totalSupporters = barcaSupporters + madridSupporters;
+      const minBothSupporters = Math.min(barcaSupporters, madridSupporters);
+
+      const isOneSided =
+        (barcaSupporters > 0 && madridSupporters === 0) ||
+        (madridSupporters > 0 && barcaSupporters === 0);
+
+      const fewSupportersBoost = totalSupporters <= 3 ? 1.25 : 1.0;
+      const heavyBattleFactor =
+        minBothSupporters >= 4
+          ? Math.max(0.65, 1 / (1 + (minBothSupporters - 3) * 0.08))
+          : 1.0;
+
+      let targetMeterSpeed = 0;
+
+      if (clashMeters >= MAX_METERS) {
+        if (diff > 0) {
+          clashMeters = MAX_METERS;
+          const pressure = Math.max(1, diff);
+          const share = pressure / totalCombinedPower;
+          const pressureDamage = (2.5 + pressure * 0.022 + Math.pow(pressure, 0.72) * 0.25) * (0.75 + share * 0.9) * fewSupportersBoost;
+          const damage = Math.min(36, Math.max(2.5, pressureDamage));
+          madridPostHP -= damage;
+          if (frameCount % 8 === 0) shakeTimer = Math.min(3.5, 1.2 + damage * 0.08);
+
+          if (madridPostHP <= 0) {
+            madridPostHP = 0;
+            triggerGoalCelebration('barca');
+          }
+        } else {
+          const comebackPressure = Math.max(1, Math.abs(diff));
+          targetMeterSpeed = -Math.min(22, (4.5 + comebackPressure * 0.025 + Math.sqrt(comebackPressure) * 0.9) * fewSupportersBoost);
+          clashMeters = Math.max(0, Math.min(MAX_METERS, clashMeters + targetMeterSpeed));
+        }
+      } else if (clashMeters <= 0) {
+        if (diff < 0) {
+          clashMeters = 0;
+          const pressure = Math.max(1, Math.abs(diff));
+          const share = pressure / totalCombinedPower;
+          const pressureDamage = (2.5 + pressure * 0.022 + Math.pow(pressure, 0.72) * 0.25) * (0.75 + share * 0.9) * fewSupportersBoost;
+          const damage = Math.min(36, Math.max(2.5, pressureDamage));
+          barcaPostHP -= damage;
+          if (frameCount % 8 === 0) shakeTimer = Math.min(3.5, 1.2 + damage * 0.08);
+
+          if (barcaPostHP <= 0) {
+            barcaPostHP = 0;
+            triggerGoalCelebration('madrid');
+          }
+        } else {
+          const comebackPressure = Math.max(1, diff);
+          targetMeterSpeed = Math.min(22, (4.5 + comebackPressure * 0.025 + Math.sqrt(comebackPressure) * 0.9) * fewSupportersBoost);
+          clashMeters = Math.max(0, Math.min(MAX_METERS, clashMeters + targetMeterSpeed));
+        }
+      } else {
+        if (diff !== 0) {
+          const dir = Math.sign(diff);
+          const mag = Math.abs(diff);
+          const rawSpeed = (1.15 + mag * 0.014 + Math.sqrt(mag) * 0.42) * fewSupportersBoost * (isOneSided ? 1.45 : heavyBattleFactor);
+          targetMeterSpeed = dir * Math.min(24, Math.max(0.5, rawSpeed));
+        }
+        clashMeters = Math.max(0, Math.min(MAX_METERS, clashMeters + targetMeterSpeed));
+      }
+
+      wheelAngle += Math.min(0.36, 0.14 + Math.abs(targetMeterSpeed) * 0.01);
+    } else {
+      winAnimTimer++;
+    }
+
+    const camX = getCameraX();
+    const clashWorldX = clashMeters * PIXELS_PER_METER;
+    const clashScreenX = clashWorldX - camX;
+
+    drawEnvironment(camX);
+
+    const barcaPositions = [];
+    let barcaCursor = clashWorldX;
+    barcaList.forEach((v, idx) => {
+      barcaPositions.push({ v, frontX: barcaCursor, rankIndex: idx });
+      barcaCursor -= (v.isCaptain ? v.width - 12 : BUS_STEP);
+    });
+    let barcaOffscreenCount = 0;
+    for (let i = barcaPositions.length - 1; i >= 0; i--) {
+      const item = barcaPositions[i];
+      const visible = drawVehicle(item.v, item.frontX, camX, barcaMood, madridMood, item.rankIndex);
+      if (!visible) barcaOffscreenCount++;
+    }
+
+    const madridPositions = [];
+    let madridCursor = clashWorldX;
+    madridList.forEach((v, idx) => {
+      madridPositions.push({ v, frontX: madridCursor, rankIndex: idx });
+      madridCursor += (v.isCaptain ? v.width - 12 : BUS_STEP);
+    });
+    let madridOffscreenCount = 0;
+    for (let i = madridPositions.length - 1; i >= 0; i--) {
+      const item = madridPositions[i];
+      const visible = drawVehicle(item.v, item.frontX, camX, barcaMood, madridMood, item.rankIndex);
+      if (!visible) madridOffscreenCount++;
+    }
+
+    drawOffscreenConvoyBadge('barca', barcaOffscreenCount);
+    drawOffscreenConvoyBadge('madrid', madridOffscreenCount);
+
+    updateAndDrawEffects(clashScreenX, clashWorldX);
+    ctx.restore();
+
+    document.getElementById('barcaPower').innerText = barcaTotal;
+    document.getElementById('madridPower').innerText = madridTotal;
+    document.getElementById('barcaWins').innerText = barcaWins;
+    document.getElementById('madridWins').innerText = madridWins;
+
+    const mapPct = Math.max(4, Math.min(96, (clashMeters / MAX_METERS) * 100));
+    document.getElementById('pitchBall').style.left = mapPct + '%';
+
+    const pill = document.getElementById('meterPill');
+    pill.style.left = Math.max(18, Math.min(82, mapPct)) + '%';
+    const metersRounded = Math.round(clashMeters).toLocaleString();
+    pill.innerHTML = barcaTotal >= madridTotal
+      ? `${metersRounded} m <span>▶</span>`
+      : `<span>◀</span> ${metersRounded} m`;
+
+    const totalPower = barcaTotal + madridTotal;
+    const powerPct = totalPower > 0 ? Math.max(18, Math.min(82, (barcaTotal / totalPower) * 100)) : 50;
+    document.getElementById('barLeft').style.width = powerPct + '%';
+    document.getElementById('barRight').style.width = (100 - powerPct) + '%';
+    document.getElementById('vsBadge').style.left = powerPct + '%';
+
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if (k === 'a') spawnVehicle('barca', 'bus', 'Alex', '', 1);
+    if (k === 's') spawnVehicle('barca', 'mega', 'Eduardo', '', 30);
+    if (k === 'd') spawnVehicle('barca', 'boss', 'King_LM10', '', 120);
+    if (k === 'j') spawnVehicle('madrid', 'bus', 'Carlos', '', 1);
+    if (k === 'k') spawnVehicle('madrid', 'mega', 'Jelenx3', '', 30);
+    if (k === 'l') spawnVehicle('madrid', 'boss', 'CR7_VIP', '', 120);
+  });
+
+  initRound();
+  update();
+</script>
+</body>
+</html>
