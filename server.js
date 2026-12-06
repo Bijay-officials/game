@@ -285,7 +285,9 @@ wss.on('connection', (ws) => {
     } catch (_) {}
   });
 });
-
+app.get('/health', (req, res) => {
+  res.status(200).json({ ok: true, connected: isConnected, user: TIKTOK_USERNAME });
+});
 server.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
   startTikTokConnector();
