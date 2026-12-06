@@ -284,7 +284,7 @@
     .supporters-side-left,
     .supporters-side-right {
       position: absolute;
-      top: 96px;
+      top: 78px;
       display: flex;
       flex-direction: column;
       gap: 3px;
@@ -367,7 +367,7 @@
 
     .goat-lower-banner {
       position: absolute;
-      top: 98px;
+      top: 80px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.72);
@@ -388,7 +388,6 @@
       100% { transform: translateX(-40%); }
     }
 
-    /* Transparent Centered Message Below Dirt Ground */
     .event-banner {
       position: absolute;
       bottom: 8px;
@@ -412,7 +411,6 @@
       z-index: 12;
     }
 
-    /* Transparent Gift Menu Photo Strip Locked Inside 9:16 Stream Frame */
     .gift-legend {
       width: 100%;
       height: 62px;
@@ -435,7 +433,6 @@
       mix-blend-mode: lighten;
     }
 
-    /* Pure Black Area Inside 9:16 Frame */
     .tiktok-chat-space {
       flex: 1;
       width: 100%;
@@ -462,7 +459,7 @@
 
     .winner-overlay {
       position: absolute;
-      top: 82px;
+      top: 102px;
       left: 0;
       right: 0;
       display: none;
@@ -474,8 +471,8 @@
       text-align: center;
     }
     .winner-overlay img {
-      width: 62px;
-      height: 62px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid #facc15;
@@ -483,11 +480,11 @@
       animation: popIn 0.35s ease-out;
     }
     .winner-overlay h1 {
-      font-size: 34px;
+      font-size: 27px;
       color: #ffffff;
-      -webkit-text-stroke: 2px #0f172a;
-      text-shadow: 0 4px 0 #0f172a, 0 0 22px #facc15;
-      letter-spacing: 1.5px;
+      -webkit-text-stroke: 1.8px #0f172a;
+      text-shadow: 0 3px 0 #0f172a, 0 0 18px #facc15;
+      letter-spacing: 1px;
       line-height: 1.05;
       animation: popIn 0.3s ease-out;
     }
@@ -496,9 +493,9 @@
       color: #facc15;
       border: 1.5px solid #facc15;
       border-radius: 12px;
-      padding: 2px 12px;
-      font-size: 12px;
-      margin-top: 3px;
+      padding: 2px 10px;
+      font-size: 11px;
+      margin-top: 2px;
     }
     @keyframes popIn {
       from { transform: scale(0.35); opacity: 0; }
@@ -588,6 +585,8 @@
       alt="Messi vs Ronaldo Gift Menu"
     />
   </div>
+</div>
+
 <audio id="bgMusic" src="background music.mp3" loop preload="auto"></audio>
 <audio id="whistleAudio" src="sithi.mp3" preload="auto"></audio>
 
@@ -894,7 +893,7 @@
   const CAR_HEIGHT = 42;
   const BUS_WIDTH = 114;
   const BUS_HEIGHT = 54;
-  const BUS_STEP = 68;
+  const BUS_STEP = 92;
 
   const AVATAR_COLORS = ['#1d4ed8', '#ec4899', '#059669', '#d97706', '#7c3aed', '#dc2626', '#0284c7'];
 
@@ -1087,7 +1086,11 @@
   }
 
   function getGroundY(worldX) {
-    return 442 + Math.sin(worldX * 0.009) * 12;
+    return (
+      454 +
+      Math.sin(worldX * 0.0065) * 16 +
+      Math.cos(worldX * 0.015) * 6
+    );
   }
 
   function getGroundAngle(worldX) {
@@ -1104,7 +1107,11 @@
 
     ctx.save();
     if (sprite) {
-      ctx.drawImage(sprite, -size * 0.45, -size * 0.86, size, size);
+      const w = Math.round(size);
+      const h = Math.round(size);
+      const x = Math.round(-w * 0.45);
+      const y = Math.round(-h * 0.86);
+      ctx.drawImage(sprite, x, y, w, h);
     } else {
       ctx.fillStyle = '#f1c27d';
       ctx.beginPath();
@@ -1164,6 +1171,7 @@
     ctx.fillRect(38, -12, 3, 20);
     ctx.restore();
 
+    // Rolling driving ground / mato body
     ctx.beginPath();
     ctx.moveTo(0, VIEW_H);
     for (let sx = 0; sx <= VIEW_W + 10; sx += 10) {
@@ -1172,51 +1180,67 @@
     }
     ctx.lineTo(VIEW_W, VIEW_H);
     ctx.closePath();
+
     const dirtGrad = ctx.createLinearGradient(0, 425, 0, VIEW_H);
-    dirtGrad.addColorStop(0, '#a14a12');
-    dirtGrad.addColorStop(0.35, '#7c320b');
-    dirtGrad.addColorStop(1, '#3b1504');
+    dirtGrad.addColorStop(0, '#b45314');
+    dirtGrad.addColorStop(0.28, '#8a380d');
+    dirtGrad.addColorStop(0.72, '#5c2207');
+    dirtGrad.addColorStop(1, '#2d0f03');
     ctx.fillStyle = dirtGrad;
     ctx.fill();
 
+    // Glossy mato sheen + pebbles with subtle highlights
+    ctx.save();
     ctx.beginPath();
+    ctx.moveTo(0, VIEW_H);
     for (let sx = 0; sx <= VIEW_W + 10; sx += 10) {
-      const wx = camX + sx;
-      const y = getGroundY(wx) + 52;
-      if (sx === 0) ctx.moveTo(sx, y);
-      else ctx.lineTo(sx, y);
+      ctx.lineTo(sx, getGroundY(camX + sx));
     }
     ctx.lineTo(VIEW_W, VIEW_H);
-    ctx.lineTo(0, VIEW_H);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(20, 8, 2, 0.28)';
-    ctx.fill();
+    ctx.clip();
 
-    const cellSize = 68;
+    const sheenGrad = ctx.createLinearGradient(0, 430, VIEW_W, 550);
+    sheenGrad.addColorStop(0, 'rgba(255, 224, 150, 0.05)');
+    sheenGrad.addColorStop(0.5, 'rgba(255, 238, 185, 0.16)');
+    sheenGrad.addColorStop(1, 'rgba(255, 224, 150, 0.05)');
+    ctx.fillStyle = sheenGrad;
+    ctx.fillRect(0, 425, VIEW_W, VIEW_H - 425);
+
+    const cellSize = 66;
     const firstCellX = Math.floor(camX / cellSize) * cellSize;
     for (let wx = firstCellX; wx <= camX + VIEW_W + cellSize; wx += cellSize) {
       const idx = Math.floor(wx / cellSize);
       const sx = wx - camX;
       const baseGy = getGroundY(wx);
 
-      const r1Y = baseGy + 24 + (Math.abs(idx * 17) % 18);
+      const r1Y = baseGy + 22 + (Math.abs(idx * 17) % 18);
       const r1Size = 5 + (Math.abs(idx * 7) % 5);
-      ctx.fillStyle = 'rgba(41, 18, 6, 0.48)';
+      ctx.fillStyle = 'rgba(41, 18, 6, 0.55)';
       ctx.beginPath();
       ctx.ellipse(sx + 14, r1Y, r1Size * 1.25, r1Size * 0.85, (idx % 5) * 0.25, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.16)';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
 
-      const r2Y = baseGy + 56 + (Math.abs(idx * 29) % 24);
+      ctx.fillStyle = 'rgba(255, 245, 210, 0.36)';
+      ctx.beginPath();
+      ctx.ellipse(sx + 12.5, r1Y - r1Size * 0.28, r1Size * 0.55, r1Size * 0.25, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      const r2Y = baseGy + 54 + (Math.abs(idx * 29) % 24);
       const r2Size = 3.5 + (Math.abs(idx * 11) % 4);
-      ctx.fillStyle = 'rgba(28, 12, 4, 0.42)';
+      ctx.fillStyle = 'rgba(28, 12, 4, 0.48)';
       ctx.beginPath();
       ctx.arc(sx + 42, r2Y, r2Size, 0, Math.PI * 2);
       ctx.fill();
-    }
 
+      ctx.fillStyle = 'rgba(255, 238, 185, 0.3)';
+      ctx.beginPath();
+      ctx.arc(sx + 41, r2Y - r2Size * 0.35, r2Size * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Realistic green grass strip + blades
     ctx.beginPath();
     for (let sx = 0; sx <= VIEW_W + 10; sx += 10) {
       const wx = camX + sx;
@@ -1224,13 +1248,48 @@
       if (sx === 0) ctx.moveTo(sx, y);
       else ctx.lineTo(sx, y);
     }
-    ctx.lineWidth = 14;
-    ctx.strokeStyle = '#16a34a';
+    ctx.lineWidth = 15;
+    ctx.strokeStyle = '#15803d';
     ctx.stroke();
 
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = '#4ade80';
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = '#22c55e';
     ctx.stroke();
+
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#86efac';
+    ctx.stroke();
+
+    const bladeStep = 14;
+    const firstBladeX = Math.floor(camX / bladeStep) * bladeStep;
+    for (let wx = firstBladeX; wx <= camX + VIEW_W + bladeStep; wx += bladeStep) {
+      const bIdx = Math.floor(wx / bladeStep);
+      const sx = wx - camX;
+      const gy = getGroundY(wx);
+      const angle = getGroundAngle(wx);
+      const hBlade = 7 + (Math.abs(bIdx * 13) % 7);
+      const lean = ((bIdx % 3) - 1) * 2.5;
+
+      ctx.save();
+      ctx.translate(sx, gy - 4);
+      ctx.rotate(angle);
+
+      ctx.strokeStyle = bIdx % 2 === 0 ? '#4ade80' : '#16a34a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 2);
+      ctx.quadraticCurveTo(lean * 0.5, -hBlade * 0.5, lean, -hBlade);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#bbf7d0';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(3, 2);
+      ctx.lineTo(3 + lean * 0.7, -hBlade * 0.75);
+      ctx.stroke();
+
+      ctx.restore();
+    }
 
     for (let m = 500; m < MAX_METERS; m += 500) {
       const wx = m * PIXELS_PER_METER;
@@ -1429,18 +1488,18 @@
 
       if (v.team !== roundWinner) {
         const jumpArc = Math.sin(t * Math.PI);
-        extraLiftY = -jumpArc * 115;
+        extraLiftY = -jumpArc * 62;
         flipAngle = (isBarca ? -1 : 1) * (t * Math.PI * 2);
-        const knockback = Math.min(1, winAnimTimer / 45) * 65;
+        const knockback = Math.min(1, winAnimTimer / 45) * 52;
         baseWorldX += isBarca ? -knockback : knockback;
       } else {
-        const enterDist = Math.min(1, winAnimTimer / 35) * 52;
+        const enterDist = Math.min(1, winAnimTimer / 35) * 42;
         baseWorldX += isBarca ? enterDist : -enterDist;
       }
     }
 
     const centerWorldX = baseWorldX + v.width / 2;
-    const screenCenterX = centerWorldX - camX;
+    const screenCenterX = Math.round(centerWorldX - camX);
 
     if (screenCenterX < -140 || screenCenterX > VIEW_W + 140) return false;
 
@@ -1450,25 +1509,31 @@
     if (v.bounceOffset < 0) v.bounceOffset = Math.min(0, v.bounceOffset + 0.8);
 
     ctx.save();
-    const pivotY = groundY - 23 + v.bounceOffset + extraLiftY;
+    const pivotY = Math.max(210, Math.round(groundY - 23 + v.bounceOffset + extraLiftY));
     ctx.translate(screenCenterX, pivotY);
     ctx.rotate(slopeAngle + flipAngle);
     ctx.translate(0, 9);
 
     if (!isBarca) ctx.scale(-1, 1);
 
-    const hw = v.width / 2;
-    const h = v.height;
+    const hw = Math.round(v.width / 2);
+    const h = Math.round(v.height);
 
     if (v.type === 'car') {
       ctx.save();
-      ctx.translate(-5, -h * 0.34);
+      ctx.translate(-5, Math.round(-h * 0.34));
       drawStarFace(isBarca ? 'messi' : 'ronaldo', teamMood, 56);
       ctx.restore();
 
       const carImg = isBarca ? vehicleSprites.barcaCar : vehicleSprites.madridCar;
       if (carImg) {
-        ctx.drawImage(carImg, -hw - 8, -h * 1.12, v.width + 16, h * 1.62);
+        ctx.drawImage(
+          carImg,
+          Math.round(-hw - 8),
+          Math.round(-h * 1.12),
+          Math.round(v.width + 16),
+          Math.round(h * 1.62)
+        );
       } else {
         ctx.fillStyle = isBarca ? '#a50044' : '#ffffff';
         ctx.beginPath();
@@ -1476,7 +1541,7 @@
         ctx.fill();
       }
 
-      drawBusStarBadge(isBarca, teamMood, -3, -h * 0.24, 18);
+      drawBusStarBadge(isBarca, teamMood, -3, Math.round(-h * 0.24), 18);
 
       drawWheel(-hw * 0.54, 0, 13, isBarca ? wheelAngle : -wheelAngle);
       drawWheel(hw * 0.60, 0, 13, isBarca ? wheelAngle : -wheelAngle);
@@ -1484,7 +1549,13 @@
     } else {
       const busImg = isBarca ? vehicleSprites.barcaBus : vehicleSprites.madridBus;
       if (busImg) {
-        ctx.drawImage(busImg, -hw - 7, -h * 1.06, v.width + 14, h * 1.48);
+        ctx.drawImage(
+          busImg,
+          Math.round(-hw - 7),
+          Math.round(-h * 1.06),
+          Math.round(v.width + 14),
+          Math.round(h * 1.48)
+        );
       } else {
         ctx.fillStyle = isBarca ? '#004d98' : '#ffffff';
         ctx.beginPath();
@@ -1492,7 +1563,7 @@
         ctx.fill();
       }
 
-      drawBusStarBadge(isBarca, teamMood, -8, -h * 0.32, 26);
+      drawBusStarBadge(isBarca, teamMood, -8, Math.round(-h * 0.32), 26);
 
       if (!isBarca) ctx.scale(-1, 1);
       drawCircularViewerBadge(v, -h, rankIndex);
@@ -1716,7 +1787,7 @@
           }
         } else {
           const comebackPressure = Math.max(1, Math.abs(diff));
-          targetMeterSpeed = -Math.min(22, (4.5 + comebackPressure * 0.025 + Math.sqrt(comebackPressure) * 0.9) * fewSupportersBoost);
+          targetMeterSpeed = -Math.min(20, (4.0 + comebackPressure * 0.022 + Math.sqrt(comebackPressure) * 0.78) * fewSupportersBoost);
           clashMeters = Math.max(0, Math.min(MAX_METERS, clashMeters + targetMeterSpeed));
         }
       } else if (clashMeters <= 0) {
@@ -1735,15 +1806,15 @@
           }
         } else {
           const comebackPressure = Math.max(1, diff);
-          targetMeterSpeed = Math.min(22, (4.5 + comebackPressure * 0.025 + Math.sqrt(comebackPressure) * 0.9) * fewSupportersBoost);
+          targetMeterSpeed = Math.min(20, (4.0 + comebackPressure * 0.022 + Math.sqrt(comebackPressure) * 0.78) * fewSupportersBoost);
           clashMeters = Math.max(0, Math.min(MAX_METERS, clashMeters + targetMeterSpeed));
         }
       } else {
         if (diff !== 0) {
           const dir = Math.sign(diff);
           const mag = Math.abs(diff);
-          const rawSpeed = (1.15 + mag * 0.014 + Math.sqrt(mag) * 0.42) * fewSupportersBoost * (isOneSided ? 1.45 : heavyBattleFactor);
-          targetMeterSpeed = dir * Math.min(24, Math.max(0.5, rawSpeed));
+          const rawSpeed = (0.95 + mag * 0.011 + Math.sqrt(mag) * 0.34) * fewSupportersBoost * (isOneSided ? 1.32 : heavyBattleFactor);
+          targetMeterSpeed = dir * Math.min(19, Math.max(0.45, rawSpeed));
         }
         clashMeters = Math.max(0, Math.min(MAX_METERS, clashMeters + targetMeterSpeed));
       }
@@ -1763,7 +1834,7 @@
     let barcaCursor = clashWorldX;
     barcaList.forEach((v, idx) => {
       barcaPositions.push({ v, frontX: barcaCursor, rankIndex: idx });
-      barcaCursor -= (v.isCaptain ? v.width - 12 : BUS_STEP);
+      barcaCursor -= (v.isCaptain ? v.width - 14 : BUS_STEP);
     });
     let barcaOffscreenCount = 0;
     for (let i = barcaPositions.length - 1; i >= 0; i--) {
@@ -1776,7 +1847,7 @@
     let madridCursor = clashWorldX;
     madridList.forEach((v, idx) => {
       madridPositions.push({ v, frontX: madridCursor, rankIndex: idx });
-      madridCursor += (v.isCaptain ? v.width - 12 : BUS_STEP);
+      madridCursor += (v.isCaptain ? v.width - 14 : BUS_STEP);
     });
     let madridOffscreenCount = 0;
     for (let i = madridPositions.length - 1; i >= 0; i--) {
