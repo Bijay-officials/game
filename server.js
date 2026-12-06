@@ -21,11 +21,11 @@ function broadcast(payload) {
   });
 }
 
-// Track viewer team choices (comment locks or switches team; comment-free gifts use gift/coin split)
+// Track viewer team choices, gift streak counts, and like counters
 const viewerTeamMap = new Map();
+const giftStreakMap = new Map();
 const likeCounterMap = new Map();
 
-// Keywords to detect Messi vs Ronaldo from comments
 const MESSI_KEYWORDS = [
   'messi',
   'lionel',
@@ -56,12 +56,11 @@ const RONALDO_KEYWORDS = [
   'rnldo'
 ];
 
-// Comment-free gift split keywords
 const MESSI_GIFT_KEYWORDS = ['rose', 'heart me', 'donut', 'galaxy'];
 const RONALDO_GIFT_KEYWORDS = ['finger heart', 'tiktok', 'love you', 'gg', 'ice cream', 'perfume'];
 
 function detectTeamFromComment(text = '') {
-  const lower = String(text).toLowerCase();
+  const lower = String(text).toLowerCase().trim();
   const tokens = lower.split(/[^a-z0-9]+/).filter(Boolean);
 
   const hasMessi =
@@ -87,12 +86,19 @@ function detectTeamFromGift(giftName = '', unitCoins = 1, repeatCount = 1) {
     return 'madrid';
   }
 
-  // Same 1-coin tier rule: Rose -> Messi, other same-coin gift -> Ronaldo
   if (unitCoins === 1) {
     return name.includes('rose') ? 'barca' : 'madrid';
   }
 
   return (unitCoins * repeatCount) % 2 === 0 ? 'barca' : 'madrid';
+}
+
+function assignDefaultTeam(user = '') {
+  let hash = 0;
+  for (let i = 0; i < user.length; i++) {
+    hash = user.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return Math.abs(hash) % 2 === 0 ? 'barca' : 'madrid';
 }
 
 function getAvatarUrl(data) {
@@ -114,10 +120,16 @@ function startTikTokConnector() {
     return;
   }
 
+  if (tiktokLive) {
+    try {
+      tiktokLive.disconnect();
+    } catch (_) {}
+  }
+
   tiktokLive = new WebcastPushConnection(TIKTOK_USERNAME, {
     processInitialData: false,
     enableExtendedGiftInfo: true,
-    requestPollingIntervalMs: 1200
+    requestPollingIntervalMs: 800
   });
 
   tiktokLive
@@ -134,6 +146,7 @@ function startTikTokConnector() {
       scheduleReconnect();
     });
 
+  // 1. Instant comment reaction
   tiktokLive.on('chat', (data) => {
     const user = data?.uniqueId || data?.nickname || 'Viewer';
     const avatar = getAvatarUrl(data);
@@ -152,18 +165,35 @@ function startTikTokConnector() {
     }
   });
 
+  // 2. Instant gift streak tick reaction (no waiting for streak end)
   tiktokLive.on('gift', (data) => {
-    // Wait for streak completion so rapid streak ticks don't cause lag
-    if (data?.giftType === 1 && !data?.repeatEnd) return;
-
     const user = data?.uniqueId || data?.nickname || 'Viewer';
     const avatar = getAvatarUrl(data);
+    const giftId = data?.giftId || data?.gift?.id || 'gift';
     const repeatCount = Number(data?.repeatCount || 1);
     const unitCoins = Number(data?.diamondCount || data?.gift?.diamond_count || 1);
-    const totalCoins = unitCoins * repeatCount;
     const giftName = String(data?.giftName || data?.gift?.name || '');
 
-    // If user commented a team earlier, use that team; otherwise split by gift/coin tier
+    const streakKey = `${user}:${giftId}`;
+    const prevRepeat = giftStreakMap.get(streakKey) || 0;
+
+    let deltaRepeat = repeatCount;
+    if (data?.giftType === 1) {
+      if (data?.repeatEnd) {
+        deltaRepeat = Math.max(0, repeatCount - prevRepeat);
+        giftStreakMap.delete(streakKey);
+      } else {
+        deltaRepeat = Math.max(1, repeatCount - prevRepeat);
+        giftStreakMap.set(streakKey, repeatCount);
+      }
+    } else {
+      giftStreakMap.delete(streakKey);
+    }
+
+    if (deltaRepeat <= 0) return;
+
+    const deltaCoins = unitCoins * deltaRepeat;
+
     let team = viewerTeamMap.get(user);
     if (!team) {
       team = detectTeamFromGift(giftName, unitCoins, repeatCount);
@@ -171,8 +201,8 @@ function startTikTokConnector() {
     }
 
     let vehicle = 'bus';
-    if (totalCoins >= 100) vehicle = 'boss';
-    else if (totalCoins >= 30) vehicle = 'mega';
+    if (deltaCoins >= 100) vehicle = 'boss';
+    else if (deltaCoins >= 30) vehicle = 'mega';
 
     broadcast({
       type: 'spawn',
@@ -180,21 +210,26 @@ function startTikTokConnector() {
       vehicle,
       user,
       avatar,
-      coins: totalCoins
+      coins: deltaCoins
     });
   });
 
+  // 3. Instant like reaction (every 15 likes spawns a bus, even for new viewers)
   tiktokLive.on('like', (data) => {
-    const user = data?.uniqueId || 'Viewer';
+    const user = data?.uniqueId || data?.nickname || 'Viewer';
     const avatar = getAvatarUrl(data);
     const incomingLikes = Number(data?.likeCount || 1);
-    const team = viewerTeamMap.get(user);
-    if (!team) return;
+
+    let team = viewerTeamMap.get(user);
+    if (!team) {
+      team = assignDefaultTeam(user);
+      viewerTeamMap.set(user, team);
+    }
 
     const prev = likeCounterMap.get(user) || 0;
     const next = prev + incomingLikes;
-    const triggers = Math.floor(next / 50);
-    likeCounterMap.set(user, next % 50);
+    const triggers = Math.floor(next / 15);
+    likeCounterMap.set(user, next % 15);
 
     for (let i = 0; i < triggers; i++) {
       broadcast({
@@ -231,7 +266,7 @@ function scheduleReconnect() {
     if (!isConnected) {
       startTikTokConnector();
     }
-  }, 12000);
+  }, 10000);
 }
 
 wss.on('connection', (ws) => {
