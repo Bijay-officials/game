@@ -284,11 +284,11 @@
     .supporters-side-left,
     .supporters-side-right {
       position: absolute;
-      top: 78px;
+      top: 76px;
       display: flex;
       flex-direction: column;
       gap: 3px;
-      max-width: 106px;
+      max-width: 108px;
       pointer-events: none;
       z-index: 11;
     }
@@ -307,18 +307,18 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(250, 204, 21, 0.85);
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(250, 204, 21, 0.9);
       border-radius: 12px;
       padding: 1.5px 6px 1.5px 2px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.45);
-      max-width: 104px;
+      max-width: 106px;
     }
 
     .supporters-side-right .supporter-chip {
       flex-direction: row-reverse;
       padding: 1.5px 2px 1.5px 6px;
-      border-color: rgba(56, 189, 248, 0.85);
+      border-color: rgba(56, 189, 248, 0.9);
     }
 
     .supporter-avatar-circle {
@@ -367,12 +367,12 @@
 
     .goat-lower-banner {
       position: absolute;
-      top: 80px;
+      top: 76px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.74);
       color: #ffd700;
-      border: 1px solid rgba(250, 204, 21, 0.7);
+      border: 1px solid rgba(250, 204, 21, 0.75);
       border-radius: 7px;
       padding: 1.5px 9px;
       font-size: 9px;
@@ -395,13 +395,13 @@
       transform: translateX(-50%);
       width: auto;
       max-width: 94%;
-      background: rgba(15, 23, 42, 0.35);
+      background: rgba(15, 23, 42, 0.42);
       backdrop-filter: blur(2px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 8px;
       padding: 4px 10px;
       color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
       font-size: 9.5px;
       font-family: 'Segoe UI', sans-serif;
       font-weight: bold;
@@ -433,33 +433,9 @@
       mix-blend-mode: lighten;
     }
 
-    .tiktok-chat-space {
-      flex: 1;
-      width: 100%;
-      background: #000000;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 8px;
-      overflow: hidden;
-    }
-
-    .btn {
-      padding: 7px 4px;
-      border: none;
-      border-radius: 6px;
-      color: #fff;
-      font-size: 10px;
-      cursor: pointer;
-    }
-    .btn:active { transform: scale(0.96); }
-    .btn-b { background: #a50044; border: 1px solid #ff2a5f; }
-    .btn-m { background: #0284c7; border: 1px solid #38bdf8; }
-
     .winner-overlay {
       position: absolute;
-      top: 102px;
+      top: 98px;
       left: 0;
       right: 0;
       display: none;
@@ -471,16 +447,16 @@
       text-align: center;
     }
     .winner-overlay img {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid #facc15;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.7));
+      border: 2.5px solid #facc15;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.75));
       animation: popIn 0.35s ease-out;
     }
     .winner-overlay h1 {
-      font-size: 27px;
+      font-size: 28px;
       color: #ffffff;
       -webkit-text-stroke: 1.8px #0f172a;
       text-shadow: 0 3px 0 #0f172a, 0 0 18px #facc15;
@@ -489,7 +465,7 @@
       animation: popIn 0.3s ease-out;
     }
     .winner-overlay .sub-win {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       color: #facc15;
       border: 1.5px solid #facc15;
       border-radius: 12px;
@@ -532,7 +508,7 @@
             <div class="pitch-ball" id="pitchBall">⚽</div>
           </div>
           <div class="meter-pill-track">
-            <div class="meter-pill" id="meterPill">2,000 m <span>▶</span></div>
+            <div class="meter-pill" id="meterPill">3,000 m <span>▶</span></div>
           </div>
         </div>
 
@@ -554,16 +530,16 @@
       </div>
     </div>
 
-    <!-- Top Pushers Side Lists (Name + Avatar) -->
+    <!-- Top Pushers Side Lists -->
     <div class="supporters-side-left" id="barcaSupporters"></div>
     <div class="supporters-side-right" id="madridSupporters"></div>
 
-    <!-- Lower Drifting Title Below Balloon/Meter Zone -->
+    <!-- Lower Drifting Title -->
     <div class="goat-lower-banner">🐐 WHO IS GOAT?</div>
 
     <canvas id="gameCanvas" width="1440" height="1120"></canvas>
 
-    <!-- Transparent Centered Message Below Dirt Ground -->
+    <!-- Transparent Centered Message -->
     <div class="event-banner" id="eventBanner">
       🐐 WHO IS GOAT? Comment <b>"messi"</b> or <b>"ronaldo"</b>!
     </div>
@@ -597,7 +573,6 @@
     document.getElementById('liveStatus').style.display = 'none';
   }
 
-  // --- MAKE GIFT MENU PHOTO BACKGROUND TRANSPARENT & AUTO-CROP EMPTY BLACK MARGINS ---
   function prepareTransparentGiftMenu(imgEl) {
     if (!imgEl) return;
     const raw = new Image();
@@ -651,16 +626,19 @@
   }
   prepareTransparentGiftMenu(document.getElementById('giftMenuImg'));
 
-  // --- BACKGROUND MUSIC + REFEREE WHISTLE ON GOAL ---
   const bgMusic = document.getElementById('bgMusic');
   const whistleAudio = document.getElementById('whistleAudio');
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  bgMusic.volume = 0.5;
+  bgMusic.volume = 0.45;
   let musicEnabled = true;
+  let lastCrashSoundTime = 0;
 
   function startMusic() {
     if (musicEnabled && bgMusic.paused) {
       bgMusic.play().catch(() => {});
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
     }
   }
 
@@ -673,6 +651,44 @@
       bgMusic.pause();
       document.getElementById('bgmBtn').innerText = '🔇 BGM: OFF';
     }
+  }
+
+  function playCrashSound(heavy = false) {
+    if (!musicEnabled) return;
+    const nowMs = performance.now();
+    if (nowMs - lastCrashSoundTime < 140) return;
+    lastCrashSoundTime = nowMs;
+
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(heavy ? 135 : 165, now);
+    osc.frequency.exponentialRampToValueAtTime(38, now + (heavy ? 0.24 : 0.16));
+
+    gain.gain.setValueAtTime(heavy ? 0.36 : 0.24, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + (heavy ? 0.26 : 0.18));
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + (heavy ? 0.27 : 0.19));
+
+    const clank = audioCtx.createOscillator();
+    const clankGain = audioCtx.createGain();
+    clank.type = 'square';
+    clank.frequency.setValueAtTime(heavy ? 420 : 520, now);
+    clank.frequency.exponentialRampToValueAtTime(110, now + 0.08);
+
+    clankGain.gain.setValueAtTime(heavy ? 0.12 : 0.08, now);
+    clankGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+    clank.connect(clankGain);
+    clankGain.connect(audioCtx.destination);
+    clank.start(now);
+    clank.stop(now + 0.095);
   }
 
   function playRefereeWhistle() {
@@ -719,7 +735,6 @@
   window.addEventListener('pointerdown', startMusic, { once: true });
   window.addEventListener('keydown', startMusic, { once: true });
 
-  // --- WEBSOCKET CONNECTION ---
   function connectWebSocket() {
     if (!window.location.host) return;
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -747,7 +762,6 @@
   }
   connectWebSocket();
 
-  // --- CACHE REAL TIKTOK VIEWER PROFILE PICTURES ---
   const avatarImageCache = new Map();
 
   function getCachedAvatarImage(url) {
@@ -762,7 +776,6 @@
     return entry;
   }
 
-  // --- TRANSPARENT BACKGROUND HELPER ---
   function loadTransparentImage(src, onReady) {
     const img = new Image();
     img.src = src;
@@ -880,20 +893,21 @@
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
 
-  const VIEW_W = 720;
-  const VIEW_H = 560;
-  const RENDER_SCALE = 2;
+  const RENDER_SCALE = 2.15;
+  const VIEW_W = 1440 / RENDER_SCALE;
+  const VIEW_H = 1120 / RENDER_SCALE;
 
-  const PIXELS_PER_METER = 1.6;
-  const START_METERS = 2000;
-  const MAX_METERS = 4000;
-  const MAX_POST_HP = 2000;
+  const PIXELS_PER_METER = 1.65;
+  const START_METERS = 3000;
+  const MAX_METERS = 6000;
+  const MAX_POST_HP = 2200;
 
-  const CAR_WIDTH = 96;
-  const CAR_HEIGHT = 42;
-  const BUS_WIDTH = 114;
-  const BUS_HEIGHT = 54;
-  const BUS_STEP = 92;
+  const CAR_WIDTH = 122;
+  const CAR_HEIGHT = 52;
+  const BUS_WIDTH = 138;
+  const BUS_HEIGHT = 66;
+  const BUS_STEP = 76;
+  const MAX_VISIBLE_BUSES_PER_SIDE = 3;
 
   const AVATAR_COLORS = ['#1d4ed8', '#ec4899', '#059669', '#d97706', '#7c3aed', '#dc2626', '#0284c7'];
 
@@ -909,6 +923,7 @@
   let wheelAngle = 0;
   let planeX = -220;
   let shakeTimer = 0;
+  let clashFlashTimer = 0;
   let frameCount = 0;
   let currentCamX = null;
 
@@ -965,16 +980,37 @@
     roundActive = true;
     roundWinner = null;
     winAnimTimer = 0;
+    clashFlashTimer = 0;
     currentCamX = null;
     lastSupporterSignature = '';
     confetti = [];
     document.getElementById('winnerOverlay').style.display = 'none';
 
     vehicles = [
-      { team: 'barca', type: 'car', power: 10, coins: 999999, user: 'MESSI', isCaptain: true, width: CAR_WIDTH, height: CAR_HEIGHT, bounceOffset: 0 },
-      { team: 'madrid', type: 'car', power: 10, coins: 999999, user: 'RONALDO', isCaptain: true, width: CAR_WIDTH, height: CAR_HEIGHT, bounceOffset: 0 }
+      { team: 'barca', type: 'car', power: 10, coins: 999999, user: 'MESSI', isCaptain: true, width: CAR_WIDTH, height: CAR_HEIGHT, bounceOffset: 0, slamOffset: 0 },
+      { team: 'madrid', type: 'car', power: 10, coins: 999999, user: 'RONALDO', isCaptain: true, width: CAR_WIDTH, height: CAR_HEIGHT, bounceOffset: 0, slamOffset: 0 }
     ];
     renderSupporterLists([], []);
+  }
+
+  function triggerClashVisualBurst(screenX, worldX, power = 1) {
+    clashFlashTimer = Math.min(18, Math.max(clashFlashTimer, power >= 150 ? 15 : 9));
+    const groundY = getGroundY(worldX) - 22;
+
+    const burstCount = power >= 150 ? 18 : 11;
+    for (let i = 0; i < burstCount; i++) {
+      const angle = (Math.PI * 2 * i) / burstCount + (Math.random() - 0.5) * 0.35;
+      const speed = 2.2 + Math.random() * (power >= 150 ? 5.2 : 3.4);
+      particles.push({
+        x: screenX + (Math.random() - 0.5) * 14,
+        y: groundY + (Math.random() - 0.5) * 14,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.2,
+        r: 2.5 + Math.random() * 3,
+        color: i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#facc15' : '#38bdf8'),
+        life: 16 + Math.floor(Math.random() * 8)
+      });
+    }
   }
 
   function spawnVehicle(team, type, username, avatarUrl = '', coins = 0) {
@@ -993,12 +1029,15 @@
     const power = powerMap[type] || 30;
     if (avatarUrl) getCachedAvatarImage(avatarUrl);
 
+    playCrashSound(power >= 150);
+
     const existingBus = vehicles.find(v => v.team === team && !v.isCaptain && v.user === username);
     if (existingBus) {
       existingBus.power += power;
       existingBus.coins += coins;
       if (avatarUrl) existingBus.avatarUrl = avatarUrl;
-      existingBus.bounceOffset = -6;
+      existingBus.bounceOffset = -7;
+      existingBus.slamOffset = team === 'barca' ? -14 : 14;
     } else {
       vehicles.push({
         team,
@@ -1011,19 +1050,23 @@
         isCaptain: false,
         width: BUS_WIDTH,
         height: BUS_HEIGHT,
-        bounceOffset: -6
+        bounceOffset: -8,
+        slamOffset: team === 'barca' ? -24 : 24
       });
     }
 
-    shakeTimer = Math.min(2.5, Math.max(shakeTimer, power >= 150 ? 2.5 : 1.2));
+    shakeTimer = Math.min(3.2, Math.max(shakeTimer, power >= 150 ? 3.2 : 1.8));
 
-    const screenClashX = worldToScreenX(clashMeters * PIXELS_PER_METER);
+    const clashWorldX = clashMeters * PIXELS_PER_METER;
+    const screenClashX = worldToScreenX(clashWorldX);
+    triggerClashVisualBurst(screenClashX, clashWorldX, power);
+
     floatingTexts.push({
       x: team === 'barca' ? screenClashX - 65 : screenClashX + 65,
-      y: 310,
+      y: 265,
       text: coins > 0 ? `+${power} (${coins}🪙)` : `+${power} BUS!`,
       color: team === 'barca' ? '#ff2a5f' : '#38bdf8',
-      life: 50
+      life: 52
     });
 
     const starLabel = team === 'barca' ? 'MESSI' : 'RONALDO';
@@ -1035,7 +1078,8 @@
     roundActive = false;
     roundWinner = winnerTeam;
     winAnimTimer = 1;
-    shakeTimer = 6;
+    shakeTimer = 6.5;
+    playCrashSound(true);
     playRefereeWhistle();
 
     if (winnerTeam === 'barca') {
@@ -1050,14 +1094,14 @@
     document.getElementById('winnerOverlay').style.display = 'flex';
 
     const confColors = ['#facc15', '#ff2a5f', '#38bdf8', '#4ade80', '#ffffff', '#a855f7'];
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 48; i++) {
       confetti.push({
-        x: 120 + Math.random() * 480,
-        y: 120 + Math.random() * 80,
-        vx: (Math.random() - 0.5) * 8,
+        x: 60 + Math.random() * Math.max(120, VIEW_W - 120),
+        y: 115 + Math.random() * 70,
+        vx: (Math.random() - 0.5) * 7,
         vy: -Math.random() * 5 - 2,
-        w: 7 + Math.random() * 5,
-        h: 4 + Math.random() * 4,
+        w: 6 + Math.random() * 4,
+        h: 4 + Math.random() * 3,
         rot: Math.random() * Math.PI * 2,
         vrot: (Math.random() - 0.5) * 0.22,
         color: confColors[i % confColors.length]
@@ -1067,39 +1111,65 @@
     setTimeout(initRound, 3600);
   }
 
-  function getCameraX() {
+  function getCameraX(barcaSupCount = 0, madridSupCount = 0, barcaTotal = 10, madridTotal = 10) {
     const clashWorldX = clashMeters * PIXELS_PER_METER;
-    const minCam = -140;
-    const maxCam = MAX_METERS * PIXELS_PER_METER - VIEW_W + 140;
-    const targetCam = Math.max(minCam, Math.min(maxCam, clashWorldX - VIEW_W / 2));
+    const maxWorldX = MAX_METERS * PIXELS_PER_METER;
+
+    let focusOffset = 0;
+    const supDiff = barcaSupCount - madridSupCount;
+    const powerDiff = barcaTotal - madridTotal;
+
+    if (supDiff > 0 || powerDiff > 25) {
+      focusOffset = -Math.min(52, Math.abs(supDiff) * 20 + Math.min(24, Math.max(0, powerDiff) * 0.08));
+    } else if (supDiff < 0 || powerDiff < -25) {
+      focusOffset = Math.min(52, Math.abs(supDiff) * 20 + Math.min(24, Math.max(0, -powerDiff) * 0.08));
+    }
+
+    let desiredWorldFocus = clashWorldX + focusOffset;
+
+    const endZoneMeters = 280;
+    if (clashMeters >= MAX_METERS - endZoneMeters) {
+      const blend = Math.min(1, (clashMeters - (MAX_METERS - endZoneMeters)) / endZoneMeters);
+      const madridGoalCenterFocus = maxWorldX - 35;
+      desiredWorldFocus = desiredWorldFocus * (1 - blend) + madridGoalCenterFocus * blend;
+    } else if (clashMeters <= endZoneMeters) {
+      const blend = Math.min(1, (endZoneMeters - clashMeters) / endZoneMeters);
+      const barcaGoalCenterFocus = 35;
+      desiredWorldFocus = desiredWorldFocus * (1 - blend) + barcaGoalCenterFocus * blend;
+    }
+
+    const minCam = -VIEW_W * 0.45;
+    const maxCam = maxWorldX - VIEW_W * 0.55;
+    const targetCam = Math.max(minCam, Math.min(maxCam, desiredWorldFocus - VIEW_W / 2));
 
     if (currentCamX === null) {
       currentCamX = targetCam;
     } else {
-      currentCamX += (targetCam - currentCamX) * 0.24;
+      currentCamX += (targetCam - currentCamX) * 0.22;
     }
     return currentCamX;
   }
 
   function worldToScreenX(wx) {
-    return wx - getCameraX();
+    const camX = currentCamX !== null ? currentCamX : (clashMeters * PIXELS_PER_METER - VIEW_W / 2);
+    return wx - camX;
   }
 
   function getGroundY(worldX) {
     return (
-      454 +
-      Math.sin(worldX * 0.0065) * 16 +
-      Math.cos(worldX * 0.015) * 6
+      416 +
+      Math.sin(worldX * 0.0062) * 26 +
+      Math.cos(worldX * 0.013) * 10
     );
   }
 
   function getGroundAngle(worldX) {
-    const y1 = getGroundY(worldX - 18);
-    const y2 = getGroundY(worldX + 18);
-    return Math.atan2(y2 - y1, 36);
+    const y1 = getGroundY(worldX - 20);
+    const y2 = getGroundY(worldX + 20);
+    return Math.atan2(y2 - y1, 40);
   }
 
-  function drawStarFace(player, mood, size = 56) {
+  function drawStarFace(player, mood, size = 70) {
     const isHappy = mood !== 'sad';
     const sprite = player === 'messi'
       ? (isHappy ? faceSprites.messiHappy : faceSprites.messiSad)
@@ -1123,27 +1193,29 @@
 
   function drawEnvironment(camX) {
     if (stadiumBg.complete && stadiumBg.naturalWidth > 0) {
-      ctx.drawImage(stadiumBg, 0, 0, VIEW_W, VIEW_H);
+      ctx.drawImage(stadiumBg, 0, -24, VIEW_W, VIEW_H + 10);
     } else {
       ctx.fillStyle = '#93c5fd';
-      ctx.fillRect(0, 325, VIEW_W, 130);
-      const crowdColors = ['#ef4444', '#facc15', '#ffffff', '#3b82f6', '#f97316'];
-      for (let sx = 0; sx < VIEW_W + 16; sx += 16) {
-        for (let row = 0; row < 4; row++) {
-          const colorIdx = Math.abs((sx / 16 + row * 3)) % crowdColors.length;
-          ctx.fillStyle = crowdColors[colorIdx];
-          ctx.beginPath();
-          ctx.arc(sx, 355 + row * 14, 4.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      ctx.fillRect(0, 300, VIEW_W, 130);
     }
+
+    ctx.beginPath();
+    ctx.moveTo(0, VIEW_H);
+    for (let sx = 0; sx <= VIEW_W + 12; sx += 12) {
+      const wx = camX * 0.55 + sx;
+      const bgHillY = 398 + Math.sin(wx * 0.0045 + 1.2) * 24 + Math.cos(wx * 0.009) * 10;
+      ctx.lineTo(sx, bgHillY);
+    }
+    ctx.lineTo(VIEW_W, VIEW_H);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(22, 163, 74, 0.35)';
+    ctx.fill();
 
     planeX += 1.2;
     if (planeX > VIEW_W + 280) planeX = -260;
 
     ctx.save();
-    ctx.translate(planeX, 152);
+    ctx.translate(planeX, 146);
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(-205, -15, 165, 28);
     ctx.strokeStyle = '#ff2a5f';
@@ -1171,7 +1243,6 @@
     ctx.fillRect(38, -12, 3, 20);
     ctx.restore();
 
-    // Rolling driving ground / mato body
     ctx.beginPath();
     ctx.moveTo(0, VIEW_H);
     for (let sx = 0; sx <= VIEW_W + 10; sx += 10) {
@@ -1181,66 +1252,65 @@
     ctx.lineTo(VIEW_W, VIEW_H);
     ctx.closePath();
 
-    const dirtGrad = ctx.createLinearGradient(0, 425, 0, VIEW_H);
-    dirtGrad.addColorStop(0, '#b45314');
-    dirtGrad.addColorStop(0.28, '#8a380d');
-    dirtGrad.addColorStop(0.72, '#5c2207');
-    dirtGrad.addColorStop(1, '#2d0f03');
+    const dirtGrad = ctx.createLinearGradient(0, 390, 0, VIEW_H);
+    dirtGrad.addColorStop(0, '#a14b24');
+    dirtGrad.addColorStop(0.25, '#823819');
+    dirtGrad.addColorStop(0.68, '#5c230d');
+    dirtGrad.addColorStop(1, '#361205');
     ctx.fillStyle = dirtGrad;
     ctx.fill();
 
-    // Glossy mato sheen + pebbles with subtle highlights
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(0, VIEW_H);
     for (let sx = 0; sx <= VIEW_W + 10; sx += 10) {
+      const wx = camX + sx;
       ctx.lineTo(sx, getGroundY(camX + sx));
     }
     ctx.lineTo(VIEW_W, VIEW_H);
     ctx.closePath();
     ctx.clip();
 
-    const sheenGrad = ctx.createLinearGradient(0, 430, VIEW_W, 550);
-    sheenGrad.addColorStop(0, 'rgba(255, 224, 150, 0.05)');
+    const sheenGrad = ctx.createLinearGradient(0, 395, VIEW_W, 540);
+    sheenGrad.addColorStop(0, 'rgba(255, 224, 150, 0.06)');
     sheenGrad.addColorStop(0.5, 'rgba(255, 238, 185, 0.16)');
-    sheenGrad.addColorStop(1, 'rgba(255, 224, 150, 0.05)');
+    sheenGrad.addColorStop(1, 'rgba(255, 224, 150, 0.06)');
     ctx.fillStyle = sheenGrad;
-    ctx.fillRect(0, 425, VIEW_W, VIEW_H - 425);
+    ctx.fillRect(0, 385, VIEW_W, VIEW_H - 385);
 
-    const cellSize = 66;
+    const cellSize = 64;
     const firstCellX = Math.floor(camX / cellSize) * cellSize;
     for (let wx = firstCellX; wx <= camX + VIEW_W + cellSize; wx += cellSize) {
       const idx = Math.floor(wx / cellSize);
       const sx = wx - camX;
       const baseGy = getGroundY(wx);
 
-      const r1Y = baseGy + 22 + (Math.abs(idx * 17) % 18);
-      const r1Size = 5 + (Math.abs(idx * 7) % 5);
-      ctx.fillStyle = 'rgba(41, 18, 6, 0.55)';
+      const r1Y = baseGy + 26 + (Math.abs(idx * 17) % 24);
+      const r1Size = 6.5 + (Math.abs(idx * 7) % 6);
+      ctx.fillStyle = 'rgba(46, 20, 9, 0.65)';
       ctx.beginPath();
-      ctx.ellipse(sx + 14, r1Y, r1Size * 1.25, r1Size * 0.85, (idx % 5) * 0.25, 0, Math.PI * 2);
+      ctx.ellipse(sx + 16, r1Y, r1Size * 1.3, r1Size * 0.9, (idx % 5) * 0.25, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = 'rgba(255, 245, 210, 0.36)';
+      ctx.fillStyle = 'rgba(214, 162, 128, 0.42)';
       ctx.beginPath();
-      ctx.ellipse(sx + 12.5, r1Y - r1Size * 0.28, r1Size * 0.55, r1Size * 0.25, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(sx + 14.5, r1Y - r1Size * 0.3, r1Size * 0.65, r1Size * 0.28, -0.2, 0, Math.PI * 2);
       ctx.fill();
 
-      const r2Y = baseGy + 54 + (Math.abs(idx * 29) % 24);
-      const r2Size = 3.5 + (Math.abs(idx * 11) % 4);
-      ctx.fillStyle = 'rgba(28, 12, 4, 0.48)';
+      const r2Y = baseGy + 68 + (Math.abs(idx * 29) % 34);
+      const r2Size = 4.5 + (Math.abs(idx * 11) % 5);
+      ctx.fillStyle = 'rgba(34, 14, 6, 0.58)';
       ctx.beginPath();
-      ctx.arc(sx + 42, r2Y, r2Size, 0, Math.PI * 2);
+      ctx.ellipse(sx + 44, r2Y, r2Size * 1.2, r2Size * 0.85, 0.15, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = 'rgba(255, 238, 185, 0.3)';
+      ctx.fillStyle = 'rgba(226, 180, 148, 0.35)';
       ctx.beginPath();
-      ctx.arc(sx + 41, r2Y - r2Size * 0.35, r2Size * 0.42, 0, Math.PI * 2);
+      ctx.arc(sx + 43, r2Y - r2Size * 0.32, r2Size * 0.45, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
 
-    // Realistic green grass strip + blades
     ctx.beginPath();
     for (let sx = 0; sx <= VIEW_W + 10; sx += 10) {
       const wx = camX + sx;
@@ -1248,15 +1318,15 @@
       if (sx === 0) ctx.moveTo(sx, y);
       else ctx.lineTo(sx, y);
     }
-    ctx.lineWidth = 15;
+    ctx.lineWidth = 18;
     ctx.strokeStyle = '#15803d';
     ctx.stroke();
 
-    ctx.lineWidth = 7;
+    ctx.lineWidth = 9;
     ctx.strokeStyle = '#22c55e';
     ctx.stroke();
 
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.5;
     ctx.strokeStyle = '#86efac';
     ctx.stroke();
 
@@ -1267,15 +1337,15 @@
       const sx = wx - camX;
       const gy = getGroundY(wx);
       const angle = getGroundAngle(wx);
-      const hBlade = 7 + (Math.abs(bIdx * 13) % 7);
+      const hBlade = 8 + (Math.abs(bIdx * 13) % 7);
       const lean = ((bIdx % 3) - 1) * 2.5;
 
       ctx.save();
-      ctx.translate(sx, gy - 4);
+      ctx.translate(sx, gy - 5);
       ctx.rotate(angle);
 
       ctx.strokeStyle = bIdx % 2 === 0 ? '#4ade80' : '#16a34a';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.moveTo(0, 2);
       ctx.quadraticCurveTo(lean * 0.5, -hBlade * 0.5, lean, -hBlade);
@@ -1316,69 +1386,84 @@
 
   function drawGoalPostGate(worldX, hp, defenderTeam, camX) {
     const sx = worldX - camX;
-    if (sx < -160 || sx > VIEW_W + 160) return;
+    if (sx < -220 || sx > VIEW_W + 220) return;
 
     const gy = getGroundY(worldX);
     const isHit = (defenderTeam === 'madrid' && clashMeters >= MAX_METERS - 2 && roundActive) ||
                   (defenderTeam === 'barca' && clashMeters <= 2 && roundActive);
 
     ctx.save();
-    const hitShakeX = isHit ? (Math.random() - 0.5) * 3 : 0;
-    const hitShakeY = isHit ? (Math.random() - 0.5) * 2 : 0;
+    const hitShakeX = isHit ? (Math.random() - 0.5) * 4 : 0;
+    const hitShakeY = isHit ? (Math.random() - 0.5) * 3 : 0;
     ctx.translate(sx + hitShakeX, gy + hitShakeY);
 
-    const gateW = 58;
-    const gateH = 115;
+    const gateW = 66;
+    const gateH = 128;
     const xStart = defenderTeam === 'madrid' ? 0 : -gateW;
 
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
     ctx.fillRect(xStart, -gateH, gateW, gateH);
 
-    const postX = defenderTeam === 'madrid' ? 0 : -14;
-    const segH = 14;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.lineWidth = 1;
+    for (let gx = xStart + 12; gx < xStart + gateW; gx += 12) {
+      ctx.beginPath();
+      ctx.moveTo(gx, -gateH);
+      ctx.lineTo(gx, 0);
+      ctx.stroke();
+    }
+    for (let ny = -gateH + 14; ny < 0; ny += 14) {
+      ctx.beginPath();
+      ctx.moveTo(xStart, ny);
+      ctx.lineTo(xStart + gateW, ny);
+      ctx.stroke();
+    }
+
+    const postX = defenderTeam === 'madrid' ? 0 : -16;
+    const segH = 16;
     for (let i = 0; i < 8; i++) {
       ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#0f172a';
-      ctx.fillRect(postX, -gateH + i * segH, 14, segH);
+      ctx.fillRect(postX, -gateH + i * segH, 16, segH);
     }
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(xStart, -gateH - 12, gateW, 14);
+    ctx.fillRect(xStart, -gateH - 14, gateW, 16);
     ctx.strokeStyle = '#0f172a';
     ctx.lineWidth = 2;
-    ctx.strokeRect(xStart, -gateH - 12, gateW, 14);
+    ctx.strokeRect(xStart, -gateH - 14, gateW, 16);
 
     if (hp > 0) {
       const hpPct = Math.max(0, hp / MAX_POST_HP);
-      const barW = 94;
-      const barH = 26;
+      const barW = 104;
+      const barH = 28;
       const rawCenterX = xStart + gateW / 2;
-      const clampedCenterX = Math.max(barW / 2 + 10, Math.min(VIEW_W - barW / 2 - 10, sx + rawCenterX)) - sx;
+      const clampedCenterX = Math.max(barW / 2 + 12, Math.min(VIEW_W - barW / 2 - 12, sx + rawCenterX)) - sx;
       const barX = clampedCenterX - barW / 2;
-      const barY = -gateH - 48;
+      const barY = -gateH - 52;
 
       ctx.fillStyle = 'rgba(15, 23, 42, 0.96)';
       ctx.beginPath();
-      ctx.roundRect(barX, barY, barW, barH, 13);
+      ctx.roundRect(barX, barY, barW, barH, 14);
       ctx.fill();
 
       ctx.fillStyle = hpPct > 0.35 ? '#dc2626' : '#ea580c';
       ctx.beginPath();
-      ctx.roundRect(barX + 2, barY + 2, (barW - 4) * hpPct, barH - 4, 11);
+      ctx.roundRect(barX + 2, barY + 2, (barW - 4) * hpPct, barH - 4, 12);
       ctx.fill();
 
       ctx.strokeStyle = '#facc15';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.roundRect(barX, barY, barW, barH, 13);
+      ctx.roundRect(barX, barY, barW, barH, 14);
       ctx.stroke();
 
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = '#0f172a';
       ctx.lineWidth = 3;
-      ctx.font = 'bold 12px Arial Black';
+      ctx.font = 'bold 13px Arial Black';
       ctx.textAlign = 'center';
       const hpLabel = `♥ ${Math.ceil(hp)}`;
-      ctx.strokeText(hpLabel, barX + barW / 2, barY + 17);
-      ctx.fillText(hpLabel, barX + barW / 2, barY + 17);
+      ctx.strokeText(hpLabel, barX + barW / 2, barY + 19);
+      ctx.fillText(hpLabel, barX + barW / 2, barY + 19);
     }
 
     ctx.restore();
@@ -1399,7 +1484,7 @@
     ctx.arc(0, 0, r, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = '#facc15';
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.8;
     ctx.stroke();
 
     if (sprite) {
@@ -1422,8 +1507,8 @@
 
   function drawCircularViewerBadge(v, yTop, rankIndex) {
     const isTopGifter = v.coins > 0 && rankIndex <= 3;
-    const r = isTopGifter ? 19 : 16;
-    const cy = yTop - 24;
+    const r = isTopGifter ? 21 : 18;
+    const cy = yTop - 26;
 
     ctx.save();
 
@@ -1444,7 +1529,7 @@
 
       const initial = (v.user || 'U').charAt(0).toUpperCase();
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 13px Arial Black';
+      ctx.font = 'bold 14px Arial Black';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(initial, 0, cy);
@@ -1453,24 +1538,24 @@
 
     ctx.beginPath();
     ctx.arc(0, cy, r, 0, Math.PI * 2);
-    ctx.lineWidth = isTopGifter ? 3 : 2.2;
+    ctx.lineWidth = isTopGifter ? 3 : 2.4;
     ctx.strokeStyle = isTopGifter ? '#ffd700' : '#facc15';
     ctx.stroke();
 
     if (rankIndex === 1 && v.coins > 0) {
-      ctx.font = '12px Arial';
+      ctx.font = '13px Arial';
       ctx.textAlign = 'center';
       ctx.fillText('👑', 0, cy - r - 2);
     }
 
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
     ctx.beginPath();
-    ctx.roundRect(-18, cy + r - 4, 36, 12, 6);
+    ctx.roundRect(-20, cy + r - 4, 40, 14, 7);
     ctx.fill();
     ctx.fillStyle = '#facc15';
-    ctx.font = 'bold 8.5px Arial';
+    ctx.font = 'bold 9.5px Arial';
     ctx.textAlign = 'center';
-    ctx.fillText(`+${v.power}`, 0, cy + r + 5);
+    ctx.fillText(`+${v.power}`, 0, cy + r + 6);
 
     ctx.restore();
   }
@@ -1478,22 +1563,53 @@
   function drawVehicle(v, frontWorldX, camX, barcaMood, madridMood, rankIndex) {
     const isBarca = v.team === 'barca';
     const teamMood = isBarca ? barcaMood : madridMood;
-    let baseWorldX = isBarca ? frontWorldX - v.width : frontWorldX;
+    const maxWorldX = MAX_METERS * PIXELS_PER_METER;
+    const postFrontGap = 26;
+
+    if (v.slamOffset) {
+      v.slamOffset *= 0.78;
+      if (Math.abs(v.slamOffset) < 0.4) v.slamOffset = 0;
+    }
+
+    let baseWorldX = (isBarca ? frontWorldX - v.width : frontWorldX) + (v.slamOffset || 0);
+
+    // HP 0 nahunjel (roundActive = true) captain car goalpost ko agadi matra rokine
+    if (roundActive && v.isCaptain) {
+      if (isBarca) {
+        baseWorldX = Math.min(baseWorldX, maxWorldX - postFrontGap - v.width);
+      } else {
+        if (clashMeters >= MAX_METERS * 0.5) {
+          baseWorldX = Math.min(baseWorldX, maxWorldX - postFrontGap - v.width);
+        } else {
+          baseWorldX = Math.max(baseWorldX, postFrontGap);
+        }
+      }
+    }
+
     let extraLiftY = 0;
     let flipAngle = 0;
 
+    // HP 0 bhayera round jityepaxi losing team ko car flip hudai goalpost bhitra chhirchha
     if (!roundActive && roundWinner && v.isCaptain) {
       const flipDuration = 42;
       const t = Math.min(1, winAnimTimer / flipDuration);
 
       if (v.team !== roundWinner) {
         const jumpArc = Math.sin(t * Math.PI);
-        extraLiftY = -jumpArc * 62;
+        extraLiftY = -jumpArc * 72;
         flipAngle = (isBarca ? -1 : 1) * (t * Math.PI * 2);
-        const knockback = Math.min(1, winAnimTimer / 45) * 52;
-        baseWorldX += isBarca ? -knockback : knockback;
+
+        if (roundWinner === 'barca') {
+          const insideMadridGoalX = maxWorldX - v.width * 0.65;
+          const startX = maxWorldX - postFrontGap - v.width;
+          baseWorldX = startX + (insideMadridGoalX - startX) * Math.min(1, winAnimTimer / 38);
+        } else {
+          const insideBarcaGoalX = -v.width * 0.25;
+          const startX = postFrontGap;
+          baseWorldX = startX + (insideBarcaGoalX - startX) * Math.min(1, winAnimTimer / 38);
+        }
       } else {
-        const enterDist = Math.min(1, winAnimTimer / 35) * 42;
+        const enterDist = Math.min(1, winAnimTimer / 35) * 28;
         baseWorldX += isBarca ? enterDist : -enterDist;
       }
     }
@@ -1501,18 +1617,18 @@
     const centerWorldX = baseWorldX + v.width / 2;
     const screenCenterX = Math.round(centerWorldX - camX);
 
-    if (screenCenterX < -140 || screenCenterX > VIEW_W + 140) return false;
+    if (screenCenterX < -170 || screenCenterX > VIEW_W + 170) return false;
 
     const groundY = getGroundY(centerWorldX);
     const slopeAngle = getGroundAngle(centerWorldX);
 
-    if (v.bounceOffset < 0) v.bounceOffset = Math.min(0, v.bounceOffset + 0.8);
+    if (v.bounceOffset < 0) v.bounceOffset = Math.min(0, v.bounceOffset + 0.85);
 
     ctx.save();
-    const pivotY = Math.max(210, Math.round(groundY - 23 + v.bounceOffset + extraLiftY));
+    const pivotY = Math.max(195, Math.round(groundY - 26 + v.bounceOffset + extraLiftY));
     ctx.translate(screenCenterX, pivotY);
     ctx.rotate(slopeAngle + flipAngle);
-    ctx.translate(0, 9);
+    ctx.translate(0, 10);
 
     if (!isBarca) ctx.scale(-1, 1);
 
@@ -1521,17 +1637,17 @@
 
     if (v.type === 'car') {
       ctx.save();
-      ctx.translate(-5, Math.round(-h * 0.34));
-      drawStarFace(isBarca ? 'messi' : 'ronaldo', teamMood, 56);
+      ctx.translate(-6, Math.round(-h * 0.34));
+      drawStarFace(isBarca ? 'messi' : 'ronaldo', teamMood, 70);
       ctx.restore();
 
       const carImg = isBarca ? vehicleSprites.barcaCar : vehicleSprites.madridCar;
       if (carImg) {
         ctx.drawImage(
           carImg,
-          Math.round(-hw - 8),
+          Math.round(-hw - 10),
           Math.round(-h * 1.12),
-          Math.round(v.width + 16),
+          Math.round(v.width + 20),
           Math.round(h * 1.62)
         );
       } else {
@@ -1541,19 +1657,19 @@
         ctx.fill();
       }
 
-      drawBusStarBadge(isBarca, teamMood, -3, Math.round(-h * 0.24), 18);
+      drawBusStarBadge(isBarca, teamMood, -4, Math.round(-h * 0.24), 22);
 
-      drawWheel(-hw * 0.54, 0, 13, isBarca ? wheelAngle : -wheelAngle);
-      drawWheel(hw * 0.60, 0, 13, isBarca ? wheelAngle : -wheelAngle);
+      drawWheel(-hw * 0.54, 0, 16, isBarca ? wheelAngle : -wheelAngle);
+      drawWheel(hw * 0.60, 0, 16, isBarca ? wheelAngle : -wheelAngle);
 
     } else {
       const busImg = isBarca ? vehicleSprites.barcaBus : vehicleSprites.madridBus;
       if (busImg) {
         ctx.drawImage(
           busImg,
-          Math.round(-hw - 7),
+          Math.round(-hw - 8),
           Math.round(-h * 1.06),
-          Math.round(v.width + 14),
+          Math.round(v.width + 16),
           Math.round(h * 1.48)
         );
       } else {
@@ -1563,14 +1679,14 @@
         ctx.fill();
       }
 
-      drawBusStarBadge(isBarca, teamMood, -8, Math.round(-h * 0.32), 26);
+      drawBusStarBadge(isBarca, teamMood, -9, Math.round(-h * 0.32), 32);
 
       if (!isBarca) ctx.scale(-1, 1);
       drawCircularViewerBadge(v, -h, rankIndex);
       if (!isBarca) ctx.scale(-1, 1);
 
-      drawWheel(-hw * 0.52, 0, 15, isBarca ? wheelAngle : -wheelAngle);
-      drawWheel(hw * 0.38, 0, 15, isBarca ? wheelAngle : -wheelAngle);
+      drawWheel(-hw * 0.52, 0, 18, isBarca ? wheelAngle : -wheelAngle);
+      drawWheel(hw * 0.38, 0, 18, isBarca ? wheelAngle : -wheelAngle);
     }
 
     ctx.restore();
@@ -1582,7 +1698,7 @@
         vx: isBarca ? -1.4 : 1.4,
         vy: -0.6 - Math.random() * 0.6,
         r: 3 + Math.random() * 2.5,
-        color: 'rgba(255, 220, 120, 0.7)',
+        color: 'rgba(255, 220, 120, 0.72)',
         life: 20
       });
     }
@@ -1590,18 +1706,18 @@
     return true;
   }
 
-  function drawOffscreenConvoyBadge(side, count) {
-    if (count <= 0) return;
+  function drawOffscreenConvoyBadge(side, hiddenCount) {
+    if (hiddenCount <= 0) return;
     const isLeft = side === 'barca';
     const pillW = 86;
-    const pillH = 26;
-    const x = isLeft ? 12 : VIEW_W - pillW - 12;
-    const y = VIEW_H - 42;
+    const pillH = 24;
+    const x = isLeft ? 10 : VIEW_W - pillW - 10;
+    const y = VIEW_H - 38;
 
     ctx.save();
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
     ctx.beginPath();
-    ctx.roundRect(x, y, pillW, pillH, 13);
+    ctx.roundRect(x, y, pillW, pillH, 12);
     ctx.fill();
 
     ctx.strokeStyle = isLeft ? '#ff2a5f' : '#facc15';
@@ -1609,10 +1725,10 @@
     ctx.stroke();
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 12px Arial Black';
+    ctx.font = 'bold 11px Arial Black';
     ctx.textAlign = 'center';
-    const label = isLeft ? `◀ 🚌 ×${count}` : `×${count} 🚌 ▶`;
-    ctx.fillText(label, x + pillW / 2, y + 17);
+    const label = isLeft ? `◀ 🚌 +${hiddenCount}` : `+${hiddenCount} 🚌 ▶`;
+    ctx.fillText(label, x + pillW / 2, y + 16);
     ctx.restore();
   }
 
@@ -1625,7 +1741,7 @@
     ctx.arc(0, 0, r, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = '#64748b';
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2.4;
     ctx.stroke();
 
     ctx.fillStyle = '#cbd5e1';
@@ -1639,23 +1755,60 @@
     ctx.moveTo(0, -r + 3);
     ctx.lineTo(0, r - 3);
     ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 2;
     ctx.stroke();
     ctx.restore();
   }
 
   function updateAndDrawEffects(clashScreenX, clashWorldX) {
+    const clashY = getGroundY(clashWorldX) - 24;
+
     if (roundActive) {
-      const clashY = getGroundY(clashWorldX) - 22;
+      const pulse = 0.75 + Math.sin(frameCount * 0.45) * 0.25;
+      const flashBoost = clashFlashTimer > 0 ? 1.45 : 1.0;
+      const glowRadius = (26 + Math.sin(frameCount * 0.6) * 5) * flashBoost;
+
+      ctx.save();
+      const radGrad = ctx.createRadialGradient(
+        clashScreenX,
+        clashY,
+        2,
+        clashScreenX,
+        clashY,
+        glowRadius
+      );
+      radGrad.addColorStop(0, `rgba(255, 255, 255, ${0.95 * pulse})`);
+      radGrad.addColorStop(0.35, `rgba(250, 204, 21, ${0.72 * pulse})`);
+      radGrad.addColorStop(0.7, `rgba(56, 189, 248, ${0.28 * pulse})`);
+      radGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+
+      ctx.fillStyle = radGrad;
+      ctx.beginPath();
+      ctx.arc(clashScreenX, clashY, glowRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      const flareLen = (18 + Math.sin(frameCount * 0.5) * 5) * flashBoost;
+      ctx.strokeStyle = `rgba(255, 255, 255, ${0.88 * pulse})`;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(clashScreenX - flareLen, clashY);
+      ctx.lineTo(clashScreenX + flareLen, clashY);
+      ctx.moveTo(clashScreenX, clashY - flareLen * 0.85);
+      ctx.lineTo(clashScreenX, clashY + flareLen * 0.85);
+      ctx.stroke();
+      ctx.restore();
+
+      if (clashFlashTimer > 0) clashFlashTimer--;
+
       if (frameCount % 3 === 0) {
         particles.push({
-          x: clashScreenX + (Math.random() - 0.5) * 10,
-          y: clashY + (Math.random() - 0.5) * 12,
-          vx: (Math.random() - 0.5) * 3,
-          vy: -Math.random() * 2.2 - 0.6,
-          r: Math.random() * 2 + 1.2,
-          color: Math.random() > 0.35 ? '#facc15' : '#fb923c',
-          life: 12
+          x: clashScreenX + (Math.random() - 0.5) * 16,
+          y: clashY + (Math.random() - 0.5) * 16,
+          vx: (Math.random() - 0.5) * 3.8,
+          vy: -Math.random() * 2.8 - 0.7,
+          r: Math.random() * 2.4 + 1.5,
+          color: Math.random() > 0.35 ? '#facc15' : '#ffffff',
+          life: 14
         });
       }
     }
@@ -1678,10 +1831,10 @@
       ft.life--;
       ctx.save();
       ctx.globalAlpha = Math.min(1, ft.life / 18);
-      ctx.font = 'bold 14px Arial Black';
+      ctx.font = 'bold 15px Arial Black';
       ctx.textAlign = 'center';
       ctx.strokeStyle = '#000';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3.2;
       ctx.strokeText(ft.text, ft.x, ft.y);
       ctx.fillStyle = ft.color;
       ctx.fillText(ft.text, ft.x, ft.y);
@@ -1750,12 +1903,13 @@
 
     syncLeaderboardFaces(barcaMood, madridMood);
 
+    const barcaSupporters = barcaList.filter(v => !v.isCaptain).length;
+    const madridSupporters = madridList.filter(v => !v.isCaptain).length;
+
     if (roundActive) {
       const diff = barcaTotal - madridTotal;
       const totalCombinedPower = Math.max(1, barcaTotal + madridTotal);
 
-      const barcaSupporters = barcaList.filter(v => !v.isCaptain).length;
-      const madridSupporters = madridList.filter(v => !v.isCaptain).length;
       const totalSupporters = barcaSupporters + madridSupporters;
       const minBothSupporters = Math.min(barcaSupporters, madridSupporters);
 
@@ -1779,7 +1933,11 @@
           const pressureDamage = (2.5 + pressure * 0.022 + Math.pow(pressure, 0.72) * 0.25) * (0.75 + share * 0.9) * fewSupportersBoost;
           const damage = Math.min(36, Math.max(2.5, pressureDamage));
           madridPostHP -= damage;
-          if (frameCount % 8 === 0) shakeTimer = Math.min(3.5, 1.2 + damage * 0.08);
+          if (frameCount % 8 === 0) {
+            shakeTimer = Math.min(3.8, 1.4 + damage * 0.08);
+            triggerClashVisualBurst(worldToScreenX(clashMeters * PIXELS_PER_METER), clashMeters * PIXELS_PER_METER, damage * 5);
+            playCrashSound(damage > 14);
+          }
 
           if (madridPostHP <= 0) {
             madridPostHP = 0;
@@ -1798,7 +1956,11 @@
           const pressureDamage = (2.5 + pressure * 0.022 + Math.pow(pressure, 0.72) * 0.25) * (0.75 + share * 0.9) * fewSupportersBoost;
           const damage = Math.min(36, Math.max(2.5, pressureDamage));
           barcaPostHP -= damage;
-          if (frameCount % 8 === 0) shakeTimer = Math.min(3.5, 1.2 + damage * 0.08);
+          if (frameCount % 8 === 0) {
+            shakeTimer = Math.min(3.8, 1.4 + damage * 0.08);
+            triggerClashVisualBurst(worldToScreenX(clashMeters * PIXELS_PER_METER), clashMeters * PIXELS_PER_METER, damage * 5);
+            playCrashSound(damage > 14);
+          }
 
           if (barcaPostHP <= 0) {
             barcaPostHP = 0;
@@ -1824,32 +1986,38 @@
       winAnimTimer++;
     }
 
-    const camX = getCameraX();
+    const camX = getCameraX(barcaSupporters, madridSupporters, barcaTotal, madridTotal);
     const clashWorldX = clashMeters * PIXELS_PER_METER;
     const clashScreenX = clashWorldX - camX;
 
     drawEnvironment(camX);
 
+    const visibleBarcaList = barcaList.slice(0, 1 + MAX_VISIBLE_BUSES_PER_SIDE);
+    const hiddenBarcaBuses = Math.max(0, barcaList.length - visibleBarcaList.length);
+
     const barcaPositions = [];
     let barcaCursor = clashWorldX;
-    barcaList.forEach((v, idx) => {
+    visibleBarcaList.forEach((v, idx) => {
       barcaPositions.push({ v, frontX: barcaCursor, rankIndex: idx });
       barcaCursor -= (v.isCaptain ? v.width - 14 : BUS_STEP);
     });
-    let barcaOffscreenCount = 0;
+    let barcaOffscreenCount = hiddenBarcaBuses;
     for (let i = barcaPositions.length - 1; i >= 0; i--) {
       const item = barcaPositions[i];
       const visible = drawVehicle(item.v, item.frontX, camX, barcaMood, madridMood, item.rankIndex);
       if (!visible) barcaOffscreenCount++;
     }
 
+    const visibleMadridList = madridList.slice(0, 1 + MAX_VISIBLE_BUSES_PER_SIDE);
+    const hiddenMadridBuses = Math.max(0, madridList.length - visibleMadridList.length);
+
     const madridPositions = [];
     let madridCursor = clashWorldX;
-    madridList.forEach((v, idx) => {
+    visibleMadridList.forEach((v, idx) => {
       madridPositions.push({ v, frontX: madridCursor, rankIndex: idx });
       madridCursor += (v.isCaptain ? v.width - 14 : BUS_STEP);
     });
-    let madridOffscreenCount = 0;
+    let madridOffscreenCount = hiddenMadridBuses;
     for (let i = madridPositions.length - 1; i >= 0; i--) {
       const item = madridPositions[i];
       const visible = drawVehicle(item.v, item.frontX, camX, barcaMood, madridMood, item.rankIndex);
