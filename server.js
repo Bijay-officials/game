@@ -1,5 +1,7 @@
 const express = require('express');
 const http = require('http');
+const path = require('path');
+const fs = require('fs');
 const WebSocket = require('ws');
 const { WebcastPushConnection } = require('tiktok-live-connector');
 
@@ -10,7 +12,21 @@ const app = express();
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
 
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
+
+app.get('/', (req, res) => {
+  const publicIndex = path.join(__dirname, 'public', 'index.html');
+  const rootIndex = path.join(__dirname, 'index.html');
+
+  if (fs.existsSync(publicIndex)) {
+    return res.sendFile(publicIndex);
+  }
+  if (fs.existsSync(rootIndex)) {
+    return res.sendFile(rootIndex);
+  }
+  return res.status(404).send('index.html not found');
+});
 
 function broadcast(payload) {
   const msg = JSON.stringify(payload);
@@ -149,8 +165,11 @@ function startTikTokConnector() {
   // 1. Instant comment reaction
   tiktokLive.on('chat', (data) => {
     const user = data?.uniqueId || data?.nickname || 'Viewer';
+    const commentText = data?.comment || '';
     const avatar = getAvatarUrl(data);
-    const team = detectTeamFromComment(data?.comment || '');
+    const team = detectTeamFromComment(commentText);
+
+    console.log(`[CHAT] @${user}: "${commentText}" -> team=${team || 'none'}`);
 
     if (team) {
       viewerTeamMap.set(user, team);
@@ -285,9 +304,11 @@ wss.on('connection', (ws) => {
     } catch (_) {}
   });
 });
+
 app.get('/health', (req, res) => {
   res.status(200).json({ ok: true, connected: isConnected, user: TIKTOK_USERNAME });
 });
+
 server.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
   startTikTokConnector();
